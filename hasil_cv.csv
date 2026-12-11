@@ -1,0 +1,5 @@
+Model,PR-AUC,ROC-AUC,Recall,Precision,F1-score
+Regresi Logistik + SMOTENC,0.165 ± 0.029,0.804 ± 0.033,0.684 ± 0.082,0.120 ± 0.012,0.204 ± 0.021
+Regresi Logistik + class_weight,0.194 ± 0.039,0.840 ± 0.020,0.799 ± 0.061,0.134 ± 0.013,0.230 ± 0.021
+Random Forest + SMOTENC,0.163 ± 0.025,0.812 ± 0.026,0.708 ± 0.039,0.125 ± 0.008,0.212 ± 0.012
+Random Forest + class_weight,0.200 ± 0.019,0.843 ± 0.022,0.744 ± 0.038,0.149 ± 0.015,0.249 ± 0.023
