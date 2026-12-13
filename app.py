@@ -258,7 +258,7 @@ def ilustrasi(nama, ukuran=56, potong=False):
     """SVG ilustrasi kesehatan bergerak. potong=True menyembunyikan bagian di luar kotak."""
     luapan = "hidden" if potong or nama == "sel" else "visible"
     return (f'<svg width="{ukuran}" height="{ukuran}" viewBox="0 0 64 64" fill="none" '
-            f'style="overflow:{luapan};flex:0 0 {ukuran}px;display:block">{SVG_ILUSTRASI[nama]}</svg>')
+            f'style="overflow:{luapan};flex:0 0 {ukuran}px;display:block">{" ".join(SVG_ILUSTRASI[nama].split())}</svg>')
 
 
 # ---------------------------------------------------------------------
@@ -280,10 +280,12 @@ def ikon_css(n, warna):
     return "url(\"data:image/svg+xml;utf8," + svg.replace("#", "%23").replace('"', "'") + "\")"
 
 
+_RG = 'section[data-testid="stSidebar"] [role="radiogroup"]'
+# Dua bentuk selektor: label langsung di dalam radiogroup, atau label yang dibungkus div (versi Streamlit baru)
 ikon_menu_css = "".join(
-    f'section[data-testid="stSidebar"] div[role="radiogroup"] > label:nth-child({n})::before'
+    f'{_RG} > :nth-child({n}) label::before, {_RG} > label:nth-child({n})::before'
     f'{{background-image:{ikon_css(n, WINDSTORM)};}}'
-    f'section[data-testid="stSidebar"] div[role="radiogroup"] > label:nth-child({n}):has(input:checked)::before'
+    f'{_RG} > :nth-child({n}) label:has(input:checked)::before, {_RG} > label:nth-child({n}):has(input:checked)::before'
     f'{{background-image:{ikon_css(n, "#FFFFFF")};}}'
     for n in IKON_MENU)
 
@@ -303,22 +305,22 @@ header[data-testid="stHeader"] {{ background: transparent; }}
 /* ----- Sidebar ----- */
 section[data-testid="stSidebar"] {{ background: #FFFFFF; border-right: 1px solid #E4EEF4; }}
 section[data-testid="stSidebar"] .block-container {{ padding-top: 1rem; }}
-section[data-testid="stSidebar"] div[role="radiogroup"] {{ gap: 6px; }}
-section[data-testid="stSidebar"] div[role="radiogroup"] > label {{
-    display: flex; align-items: center; gap: 12px; width: 100%;
+section[data-testid="stSidebar"] [role="radiogroup"] {{ gap: 6px; display: flex; flex-direction: column; }}
+section[data-testid="stSidebar"] [role="radiogroup"] label {{
+    display: flex !important; align-items: center; gap: 12px; width: 100%;
     padding: 11px 14px; border-radius: 14px; margin: 0; cursor: pointer; transition: all .25s ease;
 }}
-section[data-testid="stSidebar"] div[role="radiogroup"] > label > div:first-of-type {{ display: none; }}
-section[data-testid="stSidebar"] div[role="radiogroup"] > label > div:has([data-testid="stMarkdownContainer"]) {{ display: block !important; }}
-section[data-testid="stSidebar"] div[role="radiogroup"] > label::before {{
+section[data-testid="stSidebar"] [role="radiogroup"] label > div:first-child:not(:has([data-testid="stMarkdownContainer"])) {{ display: none !important; }}
+section[data-testid="stSidebar"] [role="radiogroup"] label input {{ position: absolute; opacity: 0; pointer-events: none; }}
+section[data-testid="stSidebar"] [role="radiogroup"] label::before {{
     content: ""; width: 20px; height: 20px; flex: 0 0 20px; background-size: contain; background-repeat: no-repeat;
 }}
-section[data-testid="stSidebar"] div[role="radiogroup"] > label p {{ font-size: 15px; color: {ABU}; font-weight: 500; }}
-section[data-testid="stSidebar"] div[role="radiogroup"] > label:hover {{ background: {AVALANCHE}; transform: translateX(4px); }}
-section[data-testid="stSidebar"] div[role="radiogroup"] > label:has(input:checked) {{
+section[data-testid="stSidebar"] [role="radiogroup"] label p {{ font-size: 15px; color: {ABU}; font-weight: 500; }}
+section[data-testid="stSidebar"] [role="radiogroup"] label:hover {{ background: {AVALANCHE}; transform: translateX(4px); }}
+section[data-testid="stSidebar"] [role="radiogroup"] label:has(input:checked) {{
     background: {DEEP_OCEAN}; box-shadow: 0 8px 18px rgba(27,61,89,.25);
 }}
-section[data-testid="stSidebar"] div[role="radiogroup"] > label:has(input:checked) p {{ color: #FFFFFF; }}
+section[data-testid="stSidebar"] [role="radiogroup"] label:has(input:checked) p {{ color: #FFFFFF; }}
 {ikon_menu_css}
 
 /* ----- Kartu putih (container dengan key berawalan "kartu") ----- */
@@ -341,6 +343,17 @@ div[data-baseweb="select"] > div, div[data-baseweb="input"] > div, .stNumberInpu
     color: #FFFFFF; background: {BLACK_PINE}; transform: translateY(-2px); box-shadow: 0 10px 20px rgba(27,61,89,.25);
 }}
 .kepala-kartu {{ display: flex; align-items: center; gap: 12px; margin-bottom: 4px; }}
+.grid-saran {{ display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 12px; margin: 6px 0 8px 0; }}
+.kartu-saran {{ display: flex; gap: 14px; align-items: flex-start; background: #fff; border: 1px solid #E4EEF4; border-radius: 20px;
+                padding: 14px 16px; box-shadow: 0 8px 22px rgba(27,61,89,.06); animation: muncul .6s ease both;
+                transition: transform .25s ease, box-shadow .25s ease; }}
+.kartu-saran:hover {{ transform: translateY(-3px); box-shadow: 0 14px 30px rgba(27,61,89,.11); }}
+.chip-saran {{ display: inline-block; border-radius: 999px; padding: 3px 10px; font-size: 11.5px; font-weight: 600; color: {BLACK_PINE}; }}
+.judul-saran {{ font-family: 'Manrope', sans-serif; font-weight: 700; font-size: 15px; color: {BLACK_PINE}; margin: 5px 0 2px 0; }}
+.isi-saran {{ font-size: 13px; color: {ABU}; line-height: 1.5; }}
+.kotak-darurat {{ display: flex; gap: 18px; align-items: center; flex-wrap: wrap; background: {MERAH_MUDA}; border: 2px solid {MERAH};
+                  border-radius: 24px; padding: 18px 22px; margin-bottom: 16px; animation: muncul .5s ease both, darurat 1.6s ease-in-out infinite; }}
+.kotak-darurat ul {{ margin: 6px 0 6px 18px; padding: 0; font-size: 13.5px; }}
 .judul-kartu {{ font-family: 'Manrope', sans-serif !important; font-weight: 700; font-size: 18px !important; line-height: 1.3 !important; color: {BLACK_PINE}; margin: 0 !important; }}
 .sub-kartu {{ font-size: 13px !important; line-height: 1.4 !important; color: {ABU}; margin: 2px 0 0 0 !important; }}
 @media (prefers-reduced-motion: reduce) {{ *, *::before, *::after {{ animation: none !important; transition: none !important; }} }}
@@ -835,13 +848,17 @@ def pencari_rs(tinggi_peta=430):
                     border-radius:999px; padding:5px 11px; background:{AVALANCHE}; color:{DEEP_OCEAN}; }}
       .rs-aksi a.utama {{ background:{DEEP_OCEAN}; color:#fff; }}
       .rs-peta {{ width:100%; height:{tinggi_peta}px; border:0; border-radius:18px; background:{AVALANCHE}; }}
+      .rs-saran {{ font-size:12.5px; color:{ABU}; margin:-4px 0 10px 0; display:flex; gap:6px; flex-wrap:wrap; align-items:center; }}
+      .rs-chip {{ background:{AVALANCHE}; color:{DEEP_OCEAN}; border-radius:999px; padding:4px 11px; cursor:pointer; font-weight:600; transition:all .2s; }}
+      .rs-chip:hover {{ background:{DEEP_OCEAN}; color:#fff; }}
+      .rs-kosong a {{ color:{DEEP_OCEAN}; font-weight:600; }}
       .rs-kosong {{ text-align:center; color:{ABU}; font-size:13px; padding:26px 10px; background:{LATAR}; border-radius:16px; }}
       @media (max-width:760px) {{ .rs-isi {{ grid-template-columns:1fr; }} .rs-daftar {{ max-height:260px; }} }}
     </style>"""
     tubuh = f"""
     <div class="rs-alat">
       <button class="rs-tombol" id="rs-lokasi">{ikon("pin", "#fff", 16)} Gunakan lokasi saya</button>
-      <input class="rs-input" id="rs-kota" placeholder="Atau ketik nama kota/kecamatan, misalnya Sleman">
+      <input class="rs-input" id="rs-kota" placeholder="Atau ketik nama kota/kecamatan, misalnya Lowokwaru, Malang">
       <button class="rs-tombol sekunder" id="rs-cari">Cari</button>
       <select class="rs-pilih" id="rs-jarak" title="Jarak pencarian">
         <option value="5000">Radius 5 km</option><option value="10000" selected>Radius 10 km</option><option value="20000">Radius 20 km</option>
@@ -849,6 +866,7 @@ def pencari_rs(tinggi_peta=430):
     </div>
     <div class="rs-status"><span class="rs-putar" id="rs-putar"></span><span id="rs-pesan">Tekan <b>Gunakan lokasi saya</b> atau ketik nama
       daerah Anda untuk menampilkan rumah sakit terdekat.</span></div>
+    <div class="rs-saran" id="rs-saran"></div>
     <div class="rs-isi">
       <div class="rs-daftar" id="rs-daftar">
         <div class="rs-kosong"><div style="display:flex;justify-content:center;margin-bottom:6px">{ilustrasi("rs", 70)}</div>
@@ -864,87 +882,187 @@ def pencari_rs(tinggi_peta=430):
     <script>
     (function () {
       var $ = function (id) { return document.getElementById(id); };
-      var SERVER = ['https://overpass-api.de/api/interpreter', 'https://overpass.kumi.systems/api/interpreter'];
+      // Beberapa server cadangan: jika satu sibuk/menolak, server berikutnya dicoba.
+      var SERVER_RS = ['https://overpass-api.de/api/interpreter',
+                       'https://overpass.private.coffee/api/interpreter',
+                       'https://maps.mail.ru/osm/tools/overpass/api/interpreter',
+                       'https://overpass.kumi.systems/api/interpreter'];
+      var RADIUS_CADANGAN = [25000, 50000];
+      var nomorCari = 0;   // mencegah hasil pencarian lama menimpa pencarian baru
+
       function status(teks, sibuk) { $('rs-pesan').innerHTML = teks; $('rs-putar').style.display = sibuk ? 'inline-block' : 'none'; }
       function km(m) { return (m / 1000).toFixed(1).replace('.', ',') + ' km'; }
+      function aman(t) { return String(t || '').replace(/[&<>"]/g, function (c) { return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
       function jarak(a, b, c, d) {
         var R = 6371000, r = Math.PI / 180, dLat = (c - a) * r, dLon = (d - b) * r;
         var x = Math.sin(dLat / 2) * Math.sin(dLat / 2) + Math.cos(a * r) * Math.cos(c * r) * Math.sin(dLon / 2) * Math.sin(dLon / 2);
         return 2 * R * Math.asin(Math.sqrt(x));
       }
       function peta(q, z) { $('rs-peta').src = 'https://maps.google.com/maps?q=' + encodeURIComponent(q) + '&z=' + z + '&output=embed'; }
-      function aman(t) { return String(t || '').replace(/[&<>"]/g, function (c) { return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
-      function tanya(q, i) {
-        i = i || 0;
-        return fetch(SERVER[i], { method: 'POST', body: 'data=' + encodeURIComponent(q),
-                                  headers: { 'Content-Type': 'application/x-www-form-urlencoded' } })
-          .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
-          .catch(function (e) { if (i + 1 < SERVER.length) return tanya(q, i + 1); throw e; });
+      function linkGoogle(q) { return 'https://www.google.com/maps/search/' + encodeURIComponent(q); }
+      function kosongkan(pesanHtml) { $('rs-daftar').innerHTML = '<div class="rs-kosong">' + pesanHtml + '</div>'; }
+
+      // fetch dengan batas waktu (detik)
+      function ambil(url, opsi, detik) {
+        var ctl = new AbortController(), t = setTimeout(function () { ctl.abort(); }, (detik || 15) * 1000);
+        opsi = opsi || {}; opsi.signal = ctl.signal;
+        return fetch(url, opsi).then(function (r) { clearTimeout(t); if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); },
+                                     function (e) { clearTimeout(t); throw e; });
       }
-      function tampilkan(lat, lon, daerah) {
-        var r = $('rs-jarak').value;
-        status('Mencari rumah sakit dalam radius ' + (r / 1000) + ' km dari ' + daerah + '…', true);
-        peta('rumah sakit dekat ' + lat.toFixed(5) + ',' + lon.toFixed(5), 13);
-        var q = '[out:json][timeout:25];nwr["amenity"="hospital"](around:' + r + ',' + lat + ',' + lon + ');out center 80;';
-        tanya(q).then(function (d) {
-          var rs = (d.elements || []).map(function (e) {
-            var la = e.lat || (e.center && e.center.lat), lo = e.lon || (e.center && e.center.lon), t = e.tags || {};
-            return { nama: t.name || t['name:id'] || 'Rumah sakit (nama belum tercatat)', lat: la, lon: lo,
-                     jarak: jarak(lat, lon, la, lo), igd: t.emergency === 'yes',
-                     telp: t.phone || t['contact:phone'] || '',
-                     alamat: [t['addr:street'], t['addr:city'] || t['addr:district']].filter(Boolean).join(', ') };
-          }).filter(function (x) { return x.lat && x.lon; }).sort(function (a, b) { return a.jarak - b.jarak; }).slice(0, 15);
-          if (!rs.length) {
-            status('Belum ada rumah sakit yang tercatat dalam radius ini. Coba perbesar radius pencarian.', false);
-            $('rs-daftar').innerHTML = '<div class="rs-kosong">Tidak ada hasil dalam radius ' + (r / 1000) + ' km.</div>';
-            return;
-          }
-          status('Ditemukan <b>' + rs.length + '</b> rumah sakit terdekat dari ' + daerah + '. Klik nama rumah sakit untuk melihatnya di peta.', false);
-          $('rs-daftar').innerHTML = rs.map(function (x, i) {
-            var rute = 'https://www.google.com/maps/dir/?api=1&destination=' + x.lat + ',' + x.lon;
-            return '<div class="rs-item" data-i="' + i + '" style="animation-delay:' + (i * 0.04) + 's">' +
-              '<div style="display:flex;justify-content:space-between;gap:8px"><div class="rs-nama">' + (i + 1) + '. ' + aman(x.nama) + '</div>' +
-              '<div style="font:700 13px Manrope,sans-serif;color:#1B3D59;white-space:nowrap">' + km(x.jarak) + '</div></div>' +
-              (x.alamat ? '<div class="rs-ket">' + aman(x.alamat) + '</div>' : '') +
-              (x.igd ? '<span class="rs-lencana" style="background:#F8D3D6;color:#B33E48">Tersedia IGD</span>' : '') +
-              '<div class="rs-aksi"><a class="utama" href="' + rute + '" target="_blank" rel="noopener">Petunjuk arah</a>' +
-              (x.telp ? '<a href="tel:' + aman(x.telp.split(';')[0].replace(/\\s/g, '')) + '">Telepon</a>' : '') + '</div></div>';
-          }).join('');
-          document.querySelectorAll('.rs-item').forEach(function (el) {
-            el.addEventListener('click', function (ev) {
-              if (ev.target.closest('a')) return;
-              document.querySelectorAll('.rs-item.aktif').forEach(function (a) { a.classList.remove('aktif'); });
-              el.classList.add('aktif');
-              var x = rs[+el.dataset.i];
-              peta(x.nama + ' @' + x.lat + ',' + x.lon, 16);
+
+      // ---------- 1) nama daerah -> koordinat (3 layanan cadangan) ----------
+      function dariOpenMeteo(k) {
+        return ambil('https://geocoding-api.open-meteo.com/v1/search?count=6&language=id&format=json&countryCode=ID&name=' + encodeURIComponent(k), {}, 10)
+          .then(function (d) {
+            return (d.results || []).map(function (x) {
+              return { nama: x.name, ket: [x.admin3, x.admin2, x.admin1].filter(Boolean).join(', '), lat: x.latitude, lon: x.longitude };
             });
           });
-        }).catch(function () {
-          status('Daftar rumah sakit belum dapat dimuat. Peta di samping tetap menampilkan rumah sakit di sekitar lokasi Anda.', false);
+      }
+      function dariPhoton(k) {
+        return ambil('https://photon.komoot.io/api/?limit=6&bbox=94.5,-11.5,141.5,6.5&q=' + encodeURIComponent(k), {}, 10)
+          .then(function (d) {
+            return (d.features || []).filter(function (f) { return !f.properties.countrycode || f.properties.countrycode === 'ID'; })
+              .map(function (f) {
+                var p = f.properties;
+                return { nama: p.name, ket: [p.district || p.city, p.county, p.state].filter(Boolean).join(', '),
+                         lat: f.geometry.coordinates[1], lon: f.geometry.coordinates[0] };
+              });
+          });
+      }
+      function dariNominatim(k) {
+        return ambil('https://nominatim.openstreetmap.org/search?format=json&limit=6&countrycodes=id&accept-language=id&q=' + encodeURIComponent(k), {}, 10)
+          .then(function (h) {
+            return h.map(function (x) {
+              var bagian = String(x.display_name || '').split(',');
+              return { nama: bagian[0], ket: bagian.slice(1, 4).join(',').trim(), lat: parseFloat(x.lat), lon: parseFloat(x.lon) };
+            });
+          });
+      }
+      function cariKoordinat(k) {
+        var layanan = [dariOpenMeteo, dariPhoton, dariNominatim];
+        function coba(i) {
+          if (i >= layanan.length) return Promise.resolve([]);
+          return layanan[i](k).then(function (h) { return h.length ? h : coba(i + 1); }, function () { return coba(i + 1); });
+        }
+        return coba(0);
+      }
+
+      // ---------- 2) koordinat -> daftar rumah sakit (beberapa server cadangan) ----------
+      function tanyaRS(q, i) {
+        i = i || 0;
+        return ambil(SERVER_RS[i], { method: 'POST', body: 'data=' + encodeURIComponent(q),
+                                     headers: { 'Content-Type': 'application/x-www-form-urlencoded' } }, 20)
+          .catch(function (e) { if (i + 1 < SERVER_RS.length) return tanyaRS(q, i + 1); throw e; });
+      }
+      function ambilRS(lat, lon, r) {
+        var q = '[out:json][timeout:25];(nwr["amenity"="hospital"](around:' + r + ',' + lat + ',' + lon + ');' +
+                'nwr["healthcare"="hospital"](around:' + r + ',' + lat + ',' + lon + '););out center 120;';
+        return tanyaRS(q).then(function (d) {
+          var sudah = {};
+          return (d.elements || []).map(function (e) {
+            var la = e.lat || (e.center && e.center.lat), lo = e.lon || (e.center && e.center.lon), t = e.tags || {};
+            return { id: e.type + e.id, nama: t.name || t['name:id'] || 'Rumah sakit (nama belum tercatat)', lat: la, lon: lo,
+                     jarak: jarak(lat, lon, la, lo), igd: t.emergency === 'yes', telp: t.phone || t['contact:phone'] || '',
+                     alamat: [t['addr:street'], t['addr:city'] || t['addr:district'] || t['addr:subdistrict']].filter(Boolean).join(', ') };
+          }).filter(function (x) { if (!x.lat || !x.lon || sudah[x.id]) return false; sudah[x.id] = 1; return true; })
+            .sort(function (a, b) { return a.jarak - b.jarak; }).slice(0, 15);
         });
       }
+
+      function tampilkanDaftar(rs, daerah, r) {
+        status('Ditemukan <b>' + rs.length + '</b> rumah sakit terdekat dari ' + daerah + ' (radius ' + (r / 1000) +
+               ' km). Klik nama rumah sakit untuk melihatnya di peta.', false);
+        $('rs-daftar').innerHTML = rs.map(function (x, i) {
+          var rute = 'https://www.google.com/maps/dir/?api=1&destination=' + x.lat + ',' + x.lon;
+          return '<div class="rs-item" data-i="' + i + '" style="animation-delay:' + (i * 0.04) + 's">' +
+            '<div style="display:flex;justify-content:space-between;gap:8px"><div class="rs-nama">' + (i + 1) + '. ' + aman(x.nama) + '</div>' +
+            '<div style="font:700 13px Manrope,sans-serif;color:#1B3D59;white-space:nowrap">' + km(x.jarak) + '</div></div>' +
+            (x.alamat ? '<div class="rs-ket">' + aman(x.alamat) + '</div>' : '') +
+            (x.igd ? '<span class="rs-lencana" style="background:#F8D3D6;color:#B33E48">Tersedia IGD</span>' : '') +
+            '<div class="rs-aksi"><a class="utama" href="' + rute + '" target="_blank" rel="noopener">Petunjuk arah</a>' +
+            (x.telp ? '<a href="tel:' + aman(x.telp.split(';')[0].replace(/\\s/g, '')) + '">Telepon</a>' : '') + '</div></div>';
+        }).join('');
+        document.querySelectorAll('.rs-item').forEach(function (el) {
+          el.addEventListener('click', function (ev) {
+            if (ev.target.closest('a')) return;
+            document.querySelectorAll('.rs-item.aktif').forEach(function (a) { a.classList.remove('aktif'); });
+            el.classList.add('aktif');
+            var x = rs[+el.dataset.i];
+            peta(x.nama + ' @' + x.lat + ',' + x.lon, 16);
+          });
+        });
+      }
+
+      // cari rumah sakit; jika kosong, radius diperluas otomatis (25 km lalu 50 km)
+      function tampilkan(lat, lon, daerah) {
+        var no = ++nomorCari, r = parseInt($('rs-jarak').value, 10);
+        var daftarRadius = [r].concat(RADIUS_CADANGAN.filter(function (x) { return x > r; }));
+        kosongkan('Sedang mencari rumah sakit di sekitar ' + daerah + '…');
+        peta('rumah sakit dekat ' + lat.toFixed(5) + ',' + lon.toFixed(5), 12);
+        function coba(j) {
+          var rr = daftarRadius[j];
+          status('Mencari rumah sakit dalam radius ' + (rr / 1000) + ' km dari ' + daerah + '…', true);
+          return ambilRS(lat, lon, rr).then(function (rs) {
+            if (no !== nomorCari) return;                       // ada pencarian baru, abaikan hasil ini
+            if (rs.length) { tampilkanDaftar(rs, daerah, rr); return; }
+            if (j + 1 < daftarRadius.length) return coba(j + 1);
+            status('Belum ada rumah sakit yang tercatat hingga radius ' + (rr / 1000) + ' km.', false);
+            kosongkan('Tidak ada data dalam radius ' + (rr / 1000) + ' km. <br><a href="' + linkGoogle('rumah sakit dekat ' + lat + ',' + lon) +
+                      '" target="_blank" rel="noopener">Buka pencarian di Google Maps</a>');
+          });
+        }
+        coba(0).catch(function () {
+          if (no !== nomorCari) return;
+          status('Daftar rumah sakit belum dapat dimuat karena server data sedang sibuk. Peta di samping tetap menampilkan rumah sakit di sekitar ' + daerah + '.', false);
+          kosongkan('Silakan coba lagi beberapa saat lagi, atau <br><a href="' + linkGoogle('rumah sakit dekat ' + lat + ',' + lon) +
+                    '" target="_blank" rel="noopener">buka pencarian di Google Maps</a>.');
+        });
+      }
+
+      // ---------- tombol "Gunakan lokasi saya" ----------
       $('rs-lokasi').addEventListener('click', function () {
         if (!navigator.geolocation) { status('Browser Anda tidak mendukung fitur lokasi. Silakan ketik nama daerah Anda.', false); return; }
         status('Meminta izin lokasi… Pilih <b>Izinkan</b> pada browser Anda.', true);
         navigator.geolocation.getCurrentPosition(function (p) {
+          $('rs-saran').innerHTML = '';
           tampilkan(p.coords.latitude, p.coords.longitude, 'lokasi Anda');
         }, function () {
           status('Izin lokasi tidak diberikan atau lokasi tidak ditemukan. Silakan ketik nama kota atau kecamatan Anda.', false);
           $('rs-kota').focus();
         }, { enableHighAccuracy: true, timeout: 12000 });
       });
+
+      // ---------- pencarian nama kota / kecamatan ----------
+      function pilihLokasi(h, semua) {
+        var label = aman(h.nama) + (h.ket ? ' (' + aman(h.ket) + ')' : '');
+        var lain = semua.filter(function (x) { return x !== h; }).slice(0, 4);
+        $('rs-saran').innerHTML = lain.length ? 'Bukan lokasi ini? Pilih: ' + lain.map(function (x, i) {
+          return '<span class="rs-chip" data-j="' + semua.indexOf(x) + '">' + aman(x.nama) + (x.ket ? ', ' + aman(x.ket.split(',').slice(-1)[0]) : '') + '</span>';
+        }).join('') : '';
+        $('rs-saran').querySelectorAll('.rs-chip').forEach(function (c) {
+          c.addEventListener('click', function () { pilihLokasi(semua[+c.dataset.j], semua); });
+        });
+        tampilkan(h.lat, h.lon, label);
+      }
       function cariKota() {
         var k = $('rs-kota').value.trim();
         if (!k) { $('rs-kota').focus(); return; }
+        var no = ++nomorCari;
+        $('rs-saran').innerHTML = '';
         status('Mencari lokasi “' + aman(k) + '”…', true);
-        peta('rumah sakit di ' + k, 13);
-        fetch('https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=id&q=' + encodeURIComponent(k))
-          .then(function (r) { return r.json(); })
-          .then(function (h) {
-            if (!h.length) { status('Daerah “' + aman(k) + '” tidak ditemukan. Coba tulis nama kota atau kecamatan yang lain.', false); return; }
-            tampilkan(parseFloat(h[0].lat), parseFloat(h[0].lon), aman(k));
-          })
-          .catch(function () { status('Daftar belum dapat dimuat. Peta di samping menampilkan rumah sakit di ' + aman(k) + '.', false); });
+        kosongkan('Sedang mencari lokasi “' + aman(k) + '”…');
+        peta('rumah sakit di ' + k, 12);
+        cariKoordinat(k).then(function (hasil) {
+          if (no !== nomorCari) return;
+          if (!hasil.length) {
+            status('Lokasi “' + aman(k) + '” belum ditemukan. Coba tambahkan nama kabupaten/kota, misalnya “Lowokwaru, Malang”.', false);
+            kosongkan('Peta di samping menampilkan hasil pencarian Google untuk “' + aman(k) + '”. <br><a href="' +
+                      linkGoogle('rumah sakit di ' + k) + '" target="_blank" rel="noopener">Buka di Google Maps</a>');
+            return;
+          }
+          pilihLokasi(hasil[0], hasil);
+        });
       }
       $('rs-cari').addEventListener('click', cariKota);
       $('rs-kota').addEventListener('keydown', function (e) { if (e.key === 'Enter') cariKota(); });
@@ -1555,23 +1673,18 @@ elif menu == "Cek Risiko Stroke":
         darurat = [k for k in hasil["keluhan"] if KELUHAN.get(k, ("",))[0] == "darurat"]
         if darurat:
             daftar_darurat = "".join(f"<li>{k}</li>" for k in darurat)
-            tampilkan(f"""
-                <div style="display:flex;gap:18px;align-items:center;background:{MERAH_MUDA};border:2px solid {MERAH};border-radius:24px;
-                     padding:18px 22px;animation:naik .5s ease both, darurat 1.6s ease-in-out infinite">
-                  {ilustrasi("sirene", 72)}
-                  <div style="flex:1">
-                    <div class="mn" style="font-weight:800;font-size:19px;color:{MERAH}">Keluhan Anda dapat menjadi tanda kondisi gawat darurat</div>
-                    <ul style="margin:6px 0 6px 18px;padding:0;font-size:13.5px">{daftar_darurat}</ul>
-                    <div style="font-size:14px;line-height:1.5"><b>Segera periksakan diri ke IGD rumah sakit terdekat.</b> Mintalah bantuan orang lain untuk
-                    mengantar Anda dan hindari menyetir sendiri. Bila diperlukan, hubungi layanan gawat darurat <b>119</b> (bebas biaya).
-                    Catat waktu pertama kali gejala muncul, karena informasi ini penting bagi dokter. Lihat rumah sakit terdekat di bawah.</div>
-                  </div>
-                  <div style="text-align:center;flex:0 0 auto">
-                    <div style="width:84px;height:84px;border-radius:50%;background:{MERAH};color:#fff;display:flex;flex-direction:column;
-                         align-items:center;justify-content:center;animation:denyut 1.2s infinite">{ikon("hospital", "#fff", 26)}
-                      <span class="mn" style="font-weight:800;font-size:18px">IGD</span></div>
-                  </div>
-                </div>""", 180 + 22 * len(darurat))
+            st.markdown(
+                f'<div class="kotak-darurat">{ilustrasi("sirene", 72)}'
+                f'<div style="flex:1;min-width:240px">'
+                f'<div style="font-family:Manrope,sans-serif;font-weight:800;font-size:19px;color:{MERAH}">Keluhan Anda dapat menjadi tanda kondisi gawat darurat</div>'
+                f'<ul>{daftar_darurat}</ul>'
+                f'<div style="font-size:14px;line-height:1.55"><b>Segera periksakan diri ke IGD rumah sakit terdekat.</b> Mintalah bantuan orang lain '
+                f'untuk mengantar Anda dan hindari menyetir sendiri. Bila diperlukan, hubungi layanan gawat darurat <b>119</b> (bebas biaya). '
+                f'Catat waktu pertama kali gejala muncul, karena informasi ini penting bagi dokter. Lihat rumah sakit terdekat di bawah.</div></div>'
+                f'<div style="width:84px;height:84px;border-radius:50%;background:{MERAH};color:#fff;display:flex;flex-direction:column;'
+                f'align-items:center;justify-content:center;animation:denyut 1.2s infinite;flex:0 0 84px">{ikon("hospital", "#fff", 26)}'
+                f'<span style="font-family:Manrope,sans-serif;font-weight:800;font-size:18px">IGD</span></div></div>',
+                unsafe_allow_html=True)
 
         if darurat:
             with kartu():
@@ -1581,6 +1694,8 @@ elif menu == "Cek Risiko Stroke":
         # ----- 2) saran sesuai kondisi dan keluhan -----
         saran = []   # (ilustrasi, judul, isi, tingkat)
         for k in hasil["keluhan"]:
+            if k not in KELUHAN:
+                continue
             tingkat, gb, isi = KELUHAN[k]
             if tingkat != "darurat":
                 saran.append((gb, k, isi, tingkat))
@@ -1630,19 +1745,14 @@ elif menu == "Cek Risiko Stroke":
         kartu_saran = ""
         for i, (gb, judul, isi, tingkat) in enumerate(saran):
             latar, garis, label = gaya_tingkat[tingkat]
-            kartu_saran += f"""
-            <div class="kartu" style="display:flex;gap:14px;align-items:flex-start;border-left:5px solid {garis};padding:14px 16px;animation-delay:{i * .07:.2f}s">
-              <div style="background:{latar};border-radius:16px;padding:6px">{ilustrasi(gb, 52)}</div>
-              <div style="flex:1;min-width:0">
-                <span class="chip" style="background:{latar};color:{BLACK_PINE};padding:3px 10px;font-size:11.5px">{label}</span>
-                <div class="mn" style="font-weight:700;font-size:15px;margin:4px 0 2px 0">{judul}</div>
-                <div style="font-size:13px;color:{ABU};line-height:1.45">{isi}</div>
-              </div>
-            </div>"""
+            kartu_saran += (
+                f'<div class="kartu-saran" style="border-left:5px solid {garis};animation-delay:{i * .06:.2f}s">'
+                f'<div style="background:{latar};border-radius:16px;padding:6px;flex:0 0 auto">{ilustrasi(gb, 52)}</div>'
+                f'<div style="flex:1;min-width:0"><span class="chip-saran" style="background:{latar}">{label}</span>'
+                f'<div class="judul-saran">{judul}</div><div class="isi-saran">{isi}</div></div></div>')
         with kartu():
             judul_kartu("Saran sesuai kondisi dan keluhan Anda", f"{len(saran)} saran, diurutkan dari keluhan, kondisi, lalu kebiasaan sehat", "stetoskop")
-            baris_saran = (len(saran) + 1) // 2
-            tampilkan(f'<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">{kartu_saran}</div>', 40 + 140 * baris_saran)
+            st.markdown(f'<div class="grid-saran">{kartu_saran}</div>', unsafe_allow_html=True)
 
         # ----- 3) simulasi perubahan gaya hidup -----
         if hasil["skenario"]:
