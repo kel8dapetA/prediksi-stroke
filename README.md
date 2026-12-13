@@ -15,7 +15,10 @@ dengan Regresi Logistik dan Random Forest (Stroke Prediction Dataset, Kaggle).
 | Kartu BE-FAST (Beranda) | Arahkan kursor atau klik untuk membalik kartu tanda stroke |
 | Performa Model | **Geser batas keputusan** dan lihat jumlah pasien yang ditemukan, terlewat, dan confusion matrix ikut berubah |
 | Cek Risiko Stroke | Input **keluhan** dan **aktivitas fisik** → peringatan darurat (119) bila ada tanda bahaya, **kartu saran** sesuai kondisi & keluhan, dan **simulasi "bagaimana jika"** (berhenti merokok, BMI turun, gula darah turun) |
+| Rumah Sakit Terdekat | Tombol **Gunakan lokasi saya** (izin lokasi dari browser) atau ketik nama kota/kecamatan → daftar rumah sakit terdekat beserta jarak, label IGD, tombol **Petunjuk arah** dan **Telepon**, serta peta. Juga muncul otomatis di halaman Cek Risiko bila ada keluhan gawat darurat |
 | Tentang Proyek | Alur analisis dan kebiasaan sehat dengan ilustrasi bergerak |
+
+Data rumah sakit diambil dari OpenStreetMap (Overpass API & Nominatim) dan peta dari Google Maps, langsung di browser pengguna. Lokasi pengguna tidak dikirim ke server aplikasi dan tidak disimpan.
 
 Semua grafik dan ilustrasi dibuat sendiri dengan HTML + CSS + sedikit JavaScript
 (tanpa library grafik tambahan). Animasi otomatis mati jika perangkat pengguna memakai mode "kurangi gerakan".
@@ -32,8 +35,21 @@ Nomor yang dipakai di saran: **119** (layanan gawat darurat medik Kemenkes, beba
 | `.streamlit/config.toml` | Warna tema aplikasi |
 | `data_bersih.csv` | Data bersih dari notebook |
 | `hasil_cv.csv` | Hasil 5-fold cross-validation 4 model dari notebook |
-| `hasil_uji.csv` | Hasil model terpilih di data uji dari notebook |
+| `hasil_uji.csv` | Hasil model terpilih di data uji dari notebook (termasuk **batas keputusan 0,337**) |
+| `hasil_confusion.csv` | Confusion matrix dari notebook (tn, fp, fn, tp = 716, 256, 9, 41) |
 | `paket_model.pkl` | (opsional) Model dari notebook. Jika tidak ada atau versinya berbeda, aplikasi melatih ulang model secara otomatis |
+
+## Angka di aplikasi = angka di notebook
+
+- Jika `paket_model.pkl` ada dan bisa dibuka, semua angka dihitung langsung dari model notebook.
+- Jika tidak (model dilatih ulang otomatis di server), **batas keputusan, Recall, Precision, ROC-AUC, PR-AUC,
+  dan confusion matrix diambil dari `hasil_uji.csv` dan `hasil_confusion.csv`**, jadi tetap sama dengan notebook.
+
+Untuk membuat `hasil_confusion.csv` langsung dari notebook, tambahkan baris ini di sel penyimpanan (bagian Deployment):
+
+```python
+pd.DataFrame([{'tn': tn, 'fp': fp, 'fn': fn, 'tp': tp}]).to_csv('hasil_confusion.csv', index=False)
+```
 
 ## Menjalankan di komputer sendiri
 

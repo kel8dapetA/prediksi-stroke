@@ -235,6 +235,16 @@ SVG_ILUSTRASI = {
       <rect x="17" y="30" width="7" height="18" rx="2" fill="{MELTING_ICE}" style="transform-box:fill-box;transform-origin:bottom;animation:tumbuhY 1.6s ease-in-out infinite alternate"/>
       <rect x="28" y="22" width="7" height="26" rx="2" fill="{WINDSTORM}" style="transform-box:fill-box;transform-origin:bottom;animation:tumbuhY 1.6s ease-in-out .3s infinite alternate"/>
       <rect x="39" y="16" width="7" height="32" rx="2" fill="{DEEP_OCEAN}" style="transform-box:fill-box;transform-origin:bottom;animation:tumbuhY 1.6s ease-in-out .6s infinite alternate"/>""",
+    # gedung rumah sakit
+    "rs": f"""
+      <rect x="10" y="20" width="44" height="36" rx="4" fill="#fff" stroke="{DEEP_OCEAN}" stroke-width="2.4"/>
+      <rect x="22" y="8" width="20" height="16" rx="3" fill="{MERAH}" style="{_TENGAH}animation:denyut 1.6s ease-in-out infinite"/>
+      <path d="M32 11v10M27 16h10" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+      <rect x="16" y="28" width="7" height="6" rx="1.5" fill="{MELTING_ICE}" style="animation:kedip 2s ease-in-out infinite"/>
+      <rect x="41" y="28" width="7" height="6" rx="1.5" fill="{MELTING_ICE}" style="animation:kedip 2s ease-in-out .6s infinite"/>
+      <rect x="16" y="39" width="7" height="6" rx="1.5" fill="{MELTING_ICE}" style="animation:kedip 2s ease-in-out 1.2s infinite"/>
+      <rect x="41" y="39" width="7" height="6" rx="1.5" fill="{MELTING_ICE}" style="animation:kedip 2s ease-in-out .3s infinite"/>
+      <rect x="27" y="42" width="10" height="14" rx="2" fill="{WINDSTORM}"/>""",
     # perisai (perlindungan / model)
     "perisai": f"""
       <path d="M32 6l20 7v15c0 14-9 24-20 30C21 52 12 42 12 28V13z" fill="{AVALANCHE}" stroke="{DEEP_OCEAN}" stroke-width="2.4" stroke-linejoin="round"
@@ -259,7 +269,8 @@ IKON_MENU = {
     2: '<path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/>',
     3: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/>',
     4: '<path d="M22 12h-4l-3 9L9 3l-3 9H2"/>',
-    5: '<circle cx="12" cy="12" r="9"/><path d="M12 16v-5M12 8h.01"/>',
+    5: '<path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M12 8v6M9 11h6"/>',
+    6: '<circle cx="12" cy="12" r="9"/><path d="M12 16v-5M12 8h.01"/>',
 }
 
 
@@ -330,8 +341,8 @@ div[data-baseweb="select"] > div, div[data-baseweb="input"] > div, .stNumberInpu
     color: #FFFFFF; background: {BLACK_PINE}; transform: translateY(-2px); box-shadow: 0 10px 20px rgba(27,61,89,.25);
 }}
 .kepala-kartu {{ display: flex; align-items: center; gap: 12px; margin-bottom: 4px; }}
-.judul-kartu {{ font-family: 'Manrope', sans-serif; font-weight: 700; font-size: 19px; color: {BLACK_PINE}; margin: 0; }}
-.sub-kartu {{ font-size: 13.5px; color: {ABU}; margin: 2px 0 0 0; }}
+.judul-kartu {{ font-family: 'Manrope', sans-serif !important; font-weight: 700; font-size: 18px !important; line-height: 1.3 !important; color: {BLACK_PINE}; margin: 0 !important; }}
+.sub-kartu {{ font-size: 13px !important; line-height: 1.4 !important; color: {ABU}; margin: 2px 0 0 0 !important; }}
 @media (prefers-reduced-motion: reduce) {{ *, *::before, *::after {{ animation: none !important; transition: none !important; }} }}
 </style>
 """, unsafe_allow_html=True)
@@ -497,6 +508,10 @@ IKON = {
     "layers": '<path d="M12 2l10 5-10 5L2 7z"/><path d="M2 17l10 5 10-5M2 12l10 5 10-5"/>',
     "replay": '<path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/>',
     "phone": '<path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/>',
+    "hospital": '<path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M12 8v6M9 11h6"/><path d="M10 21v-4h4v4"/>',
+    "pin": '<path d="M12 22s7-6.3 7-12a7 7 0 0 0-14 0c0 5.7 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/>',
+    "route": '<circle cx="6" cy="19" r="2"/><circle cx="18" cy="5" r="2"/><path d="M8 19h7a3.5 3.5 0 0 0 0-7H9a3.5 3.5 0 0 1 0-7h7"/>',
+    "toga": '<path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/><path d="M22 10v6"/>',
     "pointer": '<path d="M9 11V5a2 2 0 0 1 4 0v5M13 10V8a2 2 0 0 1 4 0v3M17 11a2 2 0 0 1 4 0v4a7 7 0 0 1-7 7h-1a7 7 0 0 1-6-3.4L4.3 14a2 2 0 0 1 3.4-2L9 14"/>',
 }
 
@@ -641,7 +656,7 @@ def meteran(nilai, batas=None, teks_atas="", teks_bawah="", warna=DEEP_OCEAN, le
         tanda = (f'<line x1="{x1:.1f}" y1="{y1:.1f}" x2="{x2:.1f}" y2="{y2:.1f}" stroke="{BLACK_PINE}" stroke-width="3" '
                  f'stroke-linecap="round" style="animation:pudar .5s ease 1.2s both"/>'
                  f'<text x="{xt:.1f}" y="{yt:.1f}" font-size="12" fill="{BLACK_PINE}" text-anchor="middle" '
-                 f'font-family="Rubik, sans-serif" style="animation:pudar .5s ease 1.3s both">batas {batas * 100:.0f}%</text>')
+                 f'font-family="Rubik, sans-serif" style="animation:pudar .5s ease 1.3s both">batas {angka_id(batas * 100, 1)}%</text>')
     jalur = f"M {cx - r:.1f} {cy:.1f} A {r:.1f} {r:.1f} 0 0 1 {cx + r:.1f} {cy:.1f}"
     tinggi = lebar / 2 + 24
     busur = "" if isi <= 0 else (
@@ -655,8 +670,8 @@ def meteran(nilai, batas=None, teks_atas="", teks_bawah="", warna=DEEP_OCEAN, le
         {busur}{tanda}
       </svg>
       <div style="position:absolute;left:0;right:0;bottom:6px;text-align:center">
-        <div class="mn" style="font-weight:800;font-size:40px;line-height:1">{teks_atas}</div>
-        <div style="font-size:13px;color:{ABU};margin-top:4px">{teks_bawah}</div>
+        <div class="mn" style="font-weight:800;font-size:clamp(28px,9vw,40px);line-height:1">{teks_atas}</div>
+        <div style="font-size:11.5px;line-height:1.25;color:{ABU};margin:4px auto 0 auto;max-width:62%">{teks_bawah}</div>
       </div>
     </div>"""
 
@@ -711,6 +726,8 @@ def kepala_halaman(judul, sub, chip_kiri, gambar=("otak", "jantung")):
     </style>
     <div style="display:flex;gap:10px;justify-content:space-between;align-items:center;margin-bottom:14px;animation:naik .6s ease both">
       <div>
+        <span class="chip" style="background:{AVALANCHE};color:{DEEP_OCEAN};padding:4px 12px;font-size:12.5px;font-weight:600;margin-bottom:6px">
+          {ikon("toga", DEEP_OCEAN, 15)}Final Project DMV · Kelompok 4</span>
         <div class="mn" style="font-weight:800;font-size:34px;line-height:1.1">{judul}</div>
         <div style="font-size:14px;color:{ABU};margin-top:4px">{sub}</div>
       </div>
@@ -726,7 +743,7 @@ def kepala_halaman(judul, sub, chip_kiri, gambar=("otak", "jantung")):
          background:linear-gradient(120deg,{DEEP_OCEAN},{WINDSTORM},{DEEP_OCEAN});background-size:220% 220%;
          animation:geser 9s ease infinite, naik .7s ease both">
       {sel_darah}
-      <svg viewBox="0 0 700 120" preserveAspectRatio="none" style="position:absolute;top:0;bottom:0;right:0;left:46%;width:54%;height:100%;opacity:.5">
+      <svg viewBox="0 0 700 120" preserveAspectRatio="none" style="position:absolute;top:0;bottom:0;right:0;left:60%;width:40%;height:100%;opacity:.5">
         <path d="{ekg}" fill="none" stroke="{AVALANCHE}" stroke-width="3" stroke-linejoin="round"
               stroke-dasharray="1000" style="animation:ekg 3.2s linear infinite"/>
       </svg>
@@ -740,18 +757,18 @@ def kepala_halaman(judul, sub, chip_kiri, gambar=("otak", "jantung")):
       </div>
       <div class="sembunyi" style="position:absolute;right:26px;top:18px;width:86px;height:86px;border-radius:50%;
            background:rgba(255,255,255,.92);display:flex;align-items:center;justify-content:center">{ilustrasi(gambar[1], 60)}</div>
-    </div>""", 232)
+    </div>""", 262)
 
 
 def fakta_befast(tinggi_kartu=150):
     """Kartu BE-FAST yang bisa dibalik (arahkan kursor atau klik)."""
     isi = [
-        ("B", "Balance", "Keseimbangan", "Tiba-tiba sempoyongan, pusing berputar, atau sulit berjalan.", "otak"),
-        ("E", "Eyes", "Mata", "Penglihatan tiba-tiba kabur, ganda, atau hilang di satu atau dua mata.", "kaca"),
-        ("F", "Face", "Wajah", "Wajah mencong: senyum tidak simetris, satu sisi turun.", "wajah"),
-        ("A", "Arm", "Lengan", "Satu lengan atau kaki tiba-tiba lemah atau mati rasa.", "lengan"),
-        ("S", "Speech", "Bicara", "Bicara tiba-tiba pelo, sulit dipahami, atau sulit menemukan kata.", "bicara"),
-        ("T", "Time", "Waktu", "Segera hubungi 119 / ke IGD. Catat jam pertama gejala muncul.", "sirene"),
+        ("B", "Balance", "Keseimbangan", "Tiba-tiba sempoyongan, pusing berputar, atau kesulitan berjalan.", "otak"),
+        ("E", "Eyes", "Mata", "Penglihatan tiba-tiba kabur, berbayang, atau hilang pada salah satu maupun kedua mata.", "kaca"),
+        ("F", "Face", "Wajah", "Wajah tampak tidak simetris, salah satu sisinya terlihat turun saat tersenyum.", "wajah"),
+        ("A", "Arm", "Lengan", "Lengan atau tungkai pada satu sisi tubuh tiba-tiba terasa lemah atau mati rasa.", "lengan"),
+        ("S", "Speech", "Bicara", "Bicara tiba-tiba pelo, sulit dipahami, atau kesulitan menemukan kata.", "bicara"),
+        ("T", "Time", "Waktu", "Segera bawa ke IGD terdekat dan catat waktu pertama kali gejala muncul.", "sirene"),
     ]
     gambar_kecil = {
         "kaca": f'<svg width="44" height="44" viewBox="0 0 64 64" fill="none"><path d="M6 32s10-16 26-16 26 16 26 16-10 16-26 16S6 32 6 32z" stroke="{DEEP_OCEAN}" stroke-width="3"/>'
@@ -786,6 +803,156 @@ def fakta_befast(tinggi_kartu=150):
     return f'<div style="display:flex;gap:10px">{kotak}</div>'
 
 
+def pencari_rs(tinggi_peta=430):
+    """Pencari rumah sakit terdekat.
+    - "Gunakan lokasi saya": memakai lokasi dari browser (dengan izin pengguna, tidak disimpan).
+    - Atau ketik nama kota/kecamatan.
+    Daftar rumah sakit diambil dari OpenStreetMap (Overpass API), peta dari Google Maps."""
+    gaya = f"""
+    <style>
+      .rs-alat {{ display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-bottom:10px; }}
+      .rs-tombol {{ display:inline-flex; align-items:center; gap:7px; border:none; border-radius:12px; padding:10px 16px;
+                    background:{DEEP_OCEAN}; color:#fff; font:600 13.5px 'Rubik',sans-serif; cursor:pointer; transition:all .2s; }}
+      .rs-tombol:hover {{ background:{BLACK_PINE}; transform:translateY(-2px); }}
+      .rs-tombol.sekunder {{ background:{AVALANCHE}; color:{DEEP_OCEAN}; }}
+      .rs-input {{ flex:1; min-width:180px; border:1px solid #DCE8F0; background:#F4F9FC; border-radius:12px; padding:10px 12px;
+                   font:14px 'Rubik',sans-serif; outline:none; }}
+      .rs-input:focus {{ border-color:{WINDSTORM}; }}
+      .rs-pilih {{ border:1px solid #DCE8F0; background:#fff; border-radius:12px; padding:9px 10px; font:13px 'Rubik',sans-serif; }}
+      .rs-status {{ font-size:13px; color:{ABU}; margin:2px 0 10px 0; display:flex; gap:8px; align-items:center; min-height:20px; }}
+      .rs-putar {{ width:16px; height:16px; border:2.5px solid {MELTING_ICE}; border-top-color:{DEEP_OCEAN}; border-radius:50%;
+                   animation:putar .8s linear infinite; display:none; }}
+      .rs-isi {{ display:grid; grid-template-columns:minmax(260px,1fr) 1.4fr; gap:14px; }}
+      .rs-daftar {{ max-height:{tinggi_peta}px; overflow-y:auto; padding-right:4px; display:flex; flex-direction:column; gap:8px; }}
+      .rs-item {{ border:1px solid #E4EEF4; border-radius:16px; padding:11px 13px; background:#fff; cursor:pointer;
+                  transition:all .2s; animation:naik .4s ease both; }}
+      .rs-item:hover, .rs-item.aktif {{ border-color:{WINDSTORM}; box-shadow:0 8px 18px rgba(27,61,89,.10); }}
+      .rs-nama {{ font:700 14px 'Manrope',sans-serif; color:{BLACK_PINE}; }}
+      .rs-ket {{ font-size:12px; color:{ABU}; margin-top:2px; line-height:1.35; }}
+      .rs-lencana {{ display:inline-block; border-radius:999px; padding:2px 9px; font-size:11px; font-weight:600; margin:5px 4px 0 0; }}
+      .rs-aksi {{ display:flex; gap:6px; margin-top:8px; flex-wrap:wrap; }}
+      .rs-aksi a {{ display:inline-flex; align-items:center; gap:5px; text-decoration:none; font-size:12px; font-weight:600;
+                    border-radius:999px; padding:5px 11px; background:{AVALANCHE}; color:{DEEP_OCEAN}; }}
+      .rs-aksi a.utama {{ background:{DEEP_OCEAN}; color:#fff; }}
+      .rs-peta {{ width:100%; height:{tinggi_peta}px; border:0; border-radius:18px; background:{AVALANCHE}; }}
+      .rs-kosong {{ text-align:center; color:{ABU}; font-size:13px; padding:26px 10px; background:{LATAR}; border-radius:16px; }}
+      @media (max-width:760px) {{ .rs-isi {{ grid-template-columns:1fr; }} .rs-daftar {{ max-height:260px; }} }}
+    </style>"""
+    tubuh = f"""
+    <div class="rs-alat">
+      <button class="rs-tombol" id="rs-lokasi">{ikon("pin", "#fff", 16)} Gunakan lokasi saya</button>
+      <input class="rs-input" id="rs-kota" placeholder="Atau ketik nama kota/kecamatan, misalnya Sleman">
+      <button class="rs-tombol sekunder" id="rs-cari">Cari</button>
+      <select class="rs-pilih" id="rs-jarak" title="Jarak pencarian">
+        <option value="5000">Radius 5 km</option><option value="10000" selected>Radius 10 km</option><option value="20000">Radius 20 km</option>
+      </select>
+    </div>
+    <div class="rs-status"><span class="rs-putar" id="rs-putar"></span><span id="rs-pesan">Tekan <b>Gunakan lokasi saya</b> atau ketik nama
+      daerah Anda untuk menampilkan rumah sakit terdekat.</span></div>
+    <div class="rs-isi">
+      <div class="rs-daftar" id="rs-daftar">
+        <div class="rs-kosong"><div style="display:flex;justify-content:center;margin-bottom:6px">{ilustrasi("rs", 70)}</div>
+          Daftar rumah sakit akan muncul di sini, diurutkan dari yang paling dekat.</div>
+      </div>
+      <iframe class="rs-peta" id="rs-peta" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+              src="https://maps.google.com/maps?q=rumah%20sakit%20Indonesia&z=5&output=embed"></iframe>
+    </div>
+    <div style="font-size:11.5px;color:{ABU};margin-top:10px;line-height:1.4">Lokasi hanya digunakan di browser Anda dan tidak disimpan.
+      Data rumah sakit bersumber dari OpenStreetMap, sehingga sebaiknya konfirmasi layanan IGD melalui telepon sebelum berangkat.</div>
+    """
+    skrip = """
+    <script>
+    (function () {
+      var $ = function (id) { return document.getElementById(id); };
+      var SERVER = ['https://overpass-api.de/api/interpreter', 'https://overpass.kumi.systems/api/interpreter'];
+      function status(teks, sibuk) { $('rs-pesan').innerHTML = teks; $('rs-putar').style.display = sibuk ? 'inline-block' : 'none'; }
+      function km(m) { return (m / 1000).toFixed(1).replace('.', ',') + ' km'; }
+      function jarak(a, b, c, d) {
+        var R = 6371000, r = Math.PI / 180, dLat = (c - a) * r, dLon = (d - b) * r;
+        var x = Math.sin(dLat / 2) * Math.sin(dLat / 2) + Math.cos(a * r) * Math.cos(c * r) * Math.sin(dLon / 2) * Math.sin(dLon / 2);
+        return 2 * R * Math.asin(Math.sqrt(x));
+      }
+      function peta(q, z) { $('rs-peta').src = 'https://maps.google.com/maps?q=' + encodeURIComponent(q) + '&z=' + z + '&output=embed'; }
+      function aman(t) { return String(t || '').replace(/[&<>"]/g, function (c) { return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+      function tanya(q, i) {
+        i = i || 0;
+        return fetch(SERVER[i], { method: 'POST', body: 'data=' + encodeURIComponent(q),
+                                  headers: { 'Content-Type': 'application/x-www-form-urlencoded' } })
+          .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+          .catch(function (e) { if (i + 1 < SERVER.length) return tanya(q, i + 1); throw e; });
+      }
+      function tampilkan(lat, lon, daerah) {
+        var r = $('rs-jarak').value;
+        status('Mencari rumah sakit dalam radius ' + (r / 1000) + ' km dari ' + daerah + '…', true);
+        peta('rumah sakit dekat ' + lat.toFixed(5) + ',' + lon.toFixed(5), 13);
+        var q = '[out:json][timeout:25];nwr["amenity"="hospital"](around:' + r + ',' + lat + ',' + lon + ');out center 80;';
+        tanya(q).then(function (d) {
+          var rs = (d.elements || []).map(function (e) {
+            var la = e.lat || (e.center && e.center.lat), lo = e.lon || (e.center && e.center.lon), t = e.tags || {};
+            return { nama: t.name || t['name:id'] || 'Rumah sakit (nama belum tercatat)', lat: la, lon: lo,
+                     jarak: jarak(lat, lon, la, lo), igd: t.emergency === 'yes',
+                     telp: t.phone || t['contact:phone'] || '',
+                     alamat: [t['addr:street'], t['addr:city'] || t['addr:district']].filter(Boolean).join(', ') };
+          }).filter(function (x) { return x.lat && x.lon; }).sort(function (a, b) { return a.jarak - b.jarak; }).slice(0, 15);
+          if (!rs.length) {
+            status('Belum ada rumah sakit yang tercatat dalam radius ini. Coba perbesar radius pencarian.', false);
+            $('rs-daftar').innerHTML = '<div class="rs-kosong">Tidak ada hasil dalam radius ' + (r / 1000) + ' km.</div>';
+            return;
+          }
+          status('Ditemukan <b>' + rs.length + '</b> rumah sakit terdekat dari ' + daerah + '. Klik nama rumah sakit untuk melihatnya di peta.', false);
+          $('rs-daftar').innerHTML = rs.map(function (x, i) {
+            var rute = 'https://www.google.com/maps/dir/?api=1&destination=' + x.lat + ',' + x.lon;
+            return '<div class="rs-item" data-i="' + i + '" style="animation-delay:' + (i * 0.04) + 's">' +
+              '<div style="display:flex;justify-content:space-between;gap:8px"><div class="rs-nama">' + (i + 1) + '. ' + aman(x.nama) + '</div>' +
+              '<div style="font:700 13px Manrope,sans-serif;color:#1B3D59;white-space:nowrap">' + km(x.jarak) + '</div></div>' +
+              (x.alamat ? '<div class="rs-ket">' + aman(x.alamat) + '</div>' : '') +
+              (x.igd ? '<span class="rs-lencana" style="background:#F8D3D6;color:#B33E48">Tersedia IGD</span>' : '') +
+              '<div class="rs-aksi"><a class="utama" href="' + rute + '" target="_blank" rel="noopener">Petunjuk arah</a>' +
+              (x.telp ? '<a href="tel:' + aman(x.telp.split(';')[0].replace(/\\s/g, '')) + '">Telepon</a>' : '') + '</div></div>';
+          }).join('');
+          document.querySelectorAll('.rs-item').forEach(function (el) {
+            el.addEventListener('click', function (ev) {
+              if (ev.target.closest('a')) return;
+              document.querySelectorAll('.rs-item.aktif').forEach(function (a) { a.classList.remove('aktif'); });
+              el.classList.add('aktif');
+              var x = rs[+el.dataset.i];
+              peta(x.nama + ' @' + x.lat + ',' + x.lon, 16);
+            });
+          });
+        }).catch(function () {
+          status('Daftar rumah sakit belum dapat dimuat. Peta di samping tetap menampilkan rumah sakit di sekitar lokasi Anda.', false);
+        });
+      }
+      $('rs-lokasi').addEventListener('click', function () {
+        if (!navigator.geolocation) { status('Browser Anda tidak mendukung fitur lokasi. Silakan ketik nama daerah Anda.', false); return; }
+        status('Meminta izin lokasi… Pilih <b>Izinkan</b> pada browser Anda.', true);
+        navigator.geolocation.getCurrentPosition(function (p) {
+          tampilkan(p.coords.latitude, p.coords.longitude, 'lokasi Anda');
+        }, function () {
+          status('Izin lokasi tidak diberikan atau lokasi tidak ditemukan. Silakan ketik nama kota atau kecamatan Anda.', false);
+          $('rs-kota').focus();
+        }, { enableHighAccuracy: true, timeout: 12000 });
+      });
+      function cariKota() {
+        var k = $('rs-kota').value.trim();
+        if (!k) { $('rs-kota').focus(); return; }
+        status('Mencari lokasi “' + aman(k) + '”…', true);
+        peta('rumah sakit di ' + k, 13);
+        fetch('https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=id&q=' + encodeURIComponent(k))
+          .then(function (r) { return r.json(); })
+          .then(function (h) {
+            if (!h.length) { status('Daerah “' + aman(k) + '” tidak ditemukan. Coba tulis nama kota atau kecamatan yang lain.', false); return; }
+            tampilkan(parseFloat(h[0].lat), parseFloat(h[0].lon), aman(k));
+          })
+          .catch(function () { status('Daftar belum dapat dimuat. Peta di samping menampilkan rumah sakit di ' + aman(k) + '.', false); });
+      }
+      $('rs-cari').addEventListener('click', cariKota);
+      $('rs-kota').addEventListener('keydown', function (e) { if (e.key === 'Enter') cariKota(); });
+    })();
+    </script>"""
+    return gaya + tubuh + skrip
+
+
 # ---------------------------------------------------------------------
 # 6. Data dan model
 # ---------------------------------------------------------------------
@@ -813,6 +980,21 @@ def baca_hasil_cv():
         tabel[kolom + " rata2"] = pecah[0].astype(float)
         tabel[kolom + " sd"] = pecah[1].astype(float) if pecah.shape[1] > 1 else 0.0
     return tabel
+
+
+@st.cache_data
+def baca_hasil_resmi():
+    """Angka resmi dari notebook: batas, nilai di data uji (hasil_uji.csv) dan confusion matrix (hasil_confusion.csv).
+    Dipakai agar angka di aplikasi sama dengan notebook walaupun model dilatih ulang di server."""
+    if not os.path.exists("hasil_uji.csv"):
+        return None
+    tabel = pd.read_csv("hasil_uji.csv", index_col=0)
+    baris = tabel.loc[[i for i in tabel.index if "CV" in str(i)][0]] if any("CV" in str(i) for i in tabel.index) else tabel.iloc[-1]
+    hasil = {k: float(baris[k]) for k in ["Batas", "Accuracy", "Precision", "Recall", "F1-score", "ROC-AUC", "PR-AUC"] if k in baris}
+    if os.path.exists("hasil_confusion.csv"):
+        cm = pd.read_csv("hasil_confusion.csv").iloc[0]
+        hasil.update({k: int(cm[k]) for k in ["tn", "fp", "fn", "tp"]})
+    return hasil
 
 
 def bagi_data(data):
@@ -886,9 +1068,15 @@ def nama_fitur_id(kolom):
 
 data = baca_data()
 paket = baca_model(data)
-nilai = evaluasi(paket, data)
 hasil_cv = baca_hasil_cv()
-batas = paket["threshold"]
+resmi = baca_hasil_resmi()
+# Jika model dari notebook (paket_model.pkl) bisa dibuka, semua angka dihitung langsung dari model itu.
+# Jika tidak (model dilatih ulang di server), batas dan angka evaluasi memakai hasil resmi notebook.
+pakai_resmi = bool(paket.get("cadangan")) and resmi is not None and "Batas" in resmi
+batas = resmi["Batas"] if pakai_resmi else paket["threshold"]
+nilai = evaluasi(paket, data, batas)
+if pakai_resmi:
+    nilai.update({k: v for k, v in resmi.items() if k != "Batas"})
 
 # ---------------------------------------------------------------------
 # 7. Sidebar
@@ -907,19 +1095,22 @@ with st.sidebar:
     <div style="display:flex;align-items:center;gap:12px;background:{MERAH_MUDA};border-radius:16px;padding:12px 14px;margin-bottom:18px;
                 animation:darurat 2.4s ease-in-out infinite">
       {ilustrasi("sirene", 34)}
-      <div style="font-size:13px;color:{BLACK_PINE};line-height:1.25"><b>Kenali gejala stroke</b><br>Wajah mencong, lengan lemah, bicara pelo: segera hubungi <b>119</b></div>
+      <div style="font-size:12.5px;color:{BLACK_PINE};line-height:1.4"><b>Waspadai gejala stroke</b><br>Bila wajah tampak tidak simetris,
+      lengan terasa lemah, atau bicara menjadi pelo, <b>segera periksakan diri ke dokter</b>.</div>
     </div>
     <div style="font-size:11.5px;letter-spacing:.08em;color:{ABU};margin:0 0 6px 6px">MENU</div>
     """, unsafe_allow_html=True)
-    menu = st.radio("Menu", ["Beranda", "Eksplorasi Data", "Performa Model", "Cek Risiko Stroke", "Tentang Proyek"],
+    menu = st.radio("Menu", ["Beranda", "Eksplorasi Data", "Performa Model", "Cek Risiko Stroke", "Rumah Sakit Terdekat",
+                             "Tentang Proyek"],
                     label_visibility="collapsed")
     st.markdown(f"""
     <div style="margin-top:26px;background:linear-gradient(160deg,{AVALANCHE},#FFFFFF);border:1px solid #E4EEF4;border-radius:20px;padding:18px;text-align:center">
       <div style="display:flex;justify-content:center;gap:4px">{ilustrasi("tensi", 46)}{ilustrasi("stetoskop", 46)}</div>
-      <div style="font-family:'Manrope',sans-serif;font-weight:700;font-size:15px;color:{DEEP_OCEAN};margin-top:8px">Cek risikomu sekarang</div>
-      <div style="font-size:12px;color:{ABU};margin-top:3px">Buka menu <b>Cek Risiko Stroke</b> dan dapatkan saran sesuai kondisimu</div>
+      <div style="font-family:'Manrope',sans-serif;font-weight:700;font-size:15px;color:{DEEP_OCEAN};margin-top:8px">Kenali risiko stroke Anda</div>
+      <div style="font-size:12px;color:{ABU};margin-top:3px;line-height:1.4">Buka menu <b>Cek Risiko Stroke</b> untuk melihat perkiraan risiko
+      beserta saran yang sesuai dengan kondisi Anda.</div>
     </div>
-    <div style="font-size:11px;color:{ABU};margin-top:16px;text-align:center">Final Project Data Mining dan Visualisasi</div>
+    <div style="font-size:11px;color:{ABU};margin-top:16px;text-align:center">Final Project Data Mining dan Visualisasi<br><b>Kelompok 4</b></div>
     """, unsafe_allow_html=True)
 
 if paket.get("cadangan"):
@@ -1002,23 +1193,23 @@ if menu == "Beranda":
             judul_kartu("Kemampuan model", f"{paket['nama_model']} di data uji", "perisai")
             tampilkan(meteran(nilai["Recall"], None, angka_id(nilai["Recall"] * 100) + "%",
                               "pasien stroke berhasil dikenali") + f"""
-                <div style="display:flex;gap:10px;margin-top:16px">
+                <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px">
                   <div class="kartu" data-tip="Kemampuan membedakan pasien stroke dan tidak (0,5 = menebak asal, 1 = sempurna)"
-                       style="flex:1;background:{AVALANCHE};border:none;border-radius:16px;padding:10px 12px;text-align:center;box-shadow:none">
-                    <div style="font-size:12px;color:{ABU}">ROC-AUC</div>
-                    <div class="mn" style="font-weight:800;font-size:20px" data-hitung="{nilai['ROC-AUC']}" data-des="2">0</div></div>
+                       style="background:{AVALANCHE};border:none;border-radius:14px;padding:8px 6px;text-align:center;box-shadow:none;min-width:0">
+                    <div style="font-size:11px;color:{ABU};white-space:nowrap">ROC-AUC</div>
+                    <div class="mn" style="font-weight:800;font-size:17px" data-hitung="{nilai['ROC-AUC']}" data-des="2">0</div></div>
                   <div class="kartu" data-tip="Cocok untuk data tidak seimbang. Menebak asal = {angka_id(nilai['acak'], 2)}"
-                       style="flex:1;background:{AVALANCHE};border:none;border-radius:16px;padding:10px 12px;text-align:center;box-shadow:none;animation-delay:.1s">
-                    <div style="font-size:12px;color:{ABU}">PR-AUC</div>
-                    <div class="mn" style="font-weight:800;font-size:20px" data-hitung="{nilai['PR-AUC']}" data-des="2">0</div></div>
-                  <div class="kartu" data-tip="Skor di atas batas ini dianggap berisiko"
-                       style="flex:1;background:{SUN_BEAM};border:none;border-radius:16px;padding:10px 12px;text-align:center;box-shadow:none;animation-delay:.2s">
-                    <div style="font-size:12px;color:{ABU}">Batas</div>
-                    <div class="mn" style="font-weight:800;font-size:20px">{angka_id(batas, 2)}</div></div>
+                       style="background:{AVALANCHE};border:none;border-radius:14px;padding:8px 6px;text-align:center;box-shadow:none;min-width:0;animation-delay:.1s">
+                    <div style="font-size:11px;color:{ABU};white-space:nowrap">PR-AUC</div>
+                    <div class="mn" style="font-weight:800;font-size:17px" data-hitung="{nilai['PR-AUC']}" data-des="2">0</div></div>
+                  <div class="kartu" data-tip="Skor di atas batas ini dianggap berisiko (hasil cross-validation di notebook)"
+                       style="background:{SUN_BEAM};border:none;border-radius:14px;padding:8px 6px;text-align:center;box-shadow:none;min-width:0;animation-delay:.2s">
+                    <div style="font-size:11px;color:{ABU};white-space:nowrap">Batas</div>
+                    <div class="mn" style="font-weight:800;font-size:17px">{angka_id(batas, 3)}</div></div>
                 </div>""", 300)
 
     with kartu():
-        judul_kartu("Kenali tanda stroke: BE-FAST", "Arahkan kursor atau klik kartu untuk membaliknya. Setiap menit berharga!", "sirene")
+        judul_kartu("Kenali tanda stroke: BE-FAST", "Arahkan kursor atau klik kartu untuk melihat penjelasannya. Penanganan yang cepat sangat menentukan pemulihan.", "sirene")
         tampilkan(fakta_befast(), 170)
 
 # ---------------------------------------------------------------------
@@ -1141,45 +1332,51 @@ elif menu == "Performa Model":
         with kartu():
             judul_kartu("Coba geser batas keputusan", "Lihat bagaimana jumlah pasien stroke yang ditemukan ikut berubah", "perisai")
             batas_coba = st.slider("Batas keputusan", 0.05, 0.95, float(round(batas, 2)), 0.01,
-                                   help=f"Batas yang dipakai aplikasi: {angka_id(batas, 2)}")
-            coba = evaluasi(paket, data, batas_coba)
+                                   help=f"Batas yang dipakai aplikasi (hasil notebook): {angka_id(batas, 3)}")
+            # Di posisi awal, tampilkan angka resmi notebook. Saat digeser, angka dihitung ulang oleh model di aplikasi.
+            di_awal = abs(batas_coba - batas) < 0.006
+            coba = nilai if (pakai_resmi and di_awal) else evaluasi(paket, data, batas_coba)
+            batas_tampil = batas if di_awal else batas_coba
             total = coba["tp"] + coba["fn"]
             orang = "".join(
-                f'<svg class="bisa-klik" width="24" height="24" viewBox="0 0 24 24" data-tip="Pasien stroke ke-{k + 1}: '
-                f'{"ditemukan model ✅" if k < coba["tp"] else "terlewat ❌"}" style="animation:pudar .25s ease {k * .02:.3f}s both">'
+                f'<svg class="bisa-klik" width="100%" viewBox="0 0 24 24" data-tip="Pasien stroke ke-{k + 1}: '
+                f'{"ditemukan model ✅" if k < coba["tp"] else "terlewat ❌"}" style="max-width:24px;display:block;margin:auto;animation:pudar .25s ease {k * .02:.3f}s both">'
                 f'<circle cx="12" cy="7" r="4" fill="{DEEP_OCEAN if k < coba["tp"] else MELTING_ICE}"/>'
                 f'<path d="M4 22v-2a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v2z" fill="{DEEP_OCEAN if k < coba["tp"] else MELTING_ICE}"/></svg>'
                 for k in range(total))
             tampilkan(f"""
-                <div style="display:flex;align-items:baseline;gap:8px">
-                  <span class="mn" style="font-weight:800;font-size:40px" data-hitung="{coba['tp']}">0</span>
-                  <span style="font-size:15px;color:{ABU}">dari {total} pasien stroke ditemukan</span></div>
-                <div style="display:grid;grid-template-columns:repeat(10,24px);gap:6px 7px;margin:12px 0 14px 0">{orang}</div>
-                <div style="display:flex;gap:10px">
-                  <div style="flex:1;background:{AVALANCHE};border-radius:14px;padding:9px 12px" data-tip="Pasien stroke yang tidak dikenali model">
-                    <div style="font-size:12px;color:{ABU}">Terlewat</div><div class="mn" style="font-weight:800;font-size:20px">{coba['fn']} pasien</div></div>
-                  <div style="flex:1;background:{SUN_BEAM};border-radius:14px;padding:9px 12px" data-tip="Pasien sehat yang ikut dicurigai">
-                    <div style="font-size:12px;color:{ABU}">Salah curiga</div><div class="mn" style="font-weight:800;font-size:20px">{coba['fp']} dari {coba['fp'] + coba['tn']}</div></div>
+                <div style="display:flex;align-items:baseline;gap:8px;flex-wrap:wrap">
+                  <span class="mn" style="font-weight:800;font-size:36px;line-height:1" data-hitung="{coba['tp']}">0</span>
+                  <span style="font-size:14px;color:{ABU}">dari {total} pasien stroke ditemukan (batas {angka_id(batas_tampil, 3 if di_awal else 2)})</span></div>
+                <div style="display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:5px 4px;margin:12px 0 12px 0;max-width:330px">{orang}</div>
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+                  <div style="background:{AVALANCHE};border-radius:14px;padding:8px 10px;min-width:0" data-tip="Pasien stroke yang tidak dikenali model">
+                    <div style="font-size:11.5px;color:{ABU}">Terlewat</div><div class="mn" style="font-weight:800;font-size:17px">{coba['fn']} pasien</div></div>
+                  <div style="background:{SUN_BEAM};border-radius:14px;padding:8px 10px;min-width:0" data-tip="Pasien sehat yang ikut dicurigai">
+                    <div style="font-size:11.5px;color:{ABU}">Salah curiga</div><div class="mn" style="font-weight:800;font-size:17px">{coba['fp']} dari {coba['fp'] + coba['tn']}</div></div>
                 </div>
-                <div style="font-size:12.5px;color:{ABU};margin-top:10px">Batas lebih rendah → lebih banyak pasien stroke ditemukan,
-                tetapi lebih banyak orang sehat ikut dicurigai. Recall {angka_id(coba['Recall'], 2)} · Precision {angka_id(coba['Precision'], 2)}</div>""", 340)
+                <div style="font-size:12px;line-height:1.4;color:{ABU};margin-top:10px">Batas lebih rendah → lebih banyak pasien stroke ditemukan,
+                tetapi lebih banyak orang sehat ikut dicurigai.<br><b>Recall {angka_id(coba['Recall'], 2)} · Precision {angka_id(coba['Precision'], 2)}</b></div>""", 420)
+            if pakai_resmi:
+                st.caption("Di posisi awal, angka sama dengan notebook. Saat batas digeser, angka dihitung ulang oleh model di aplikasi "
+                           "(dilatih ulang di server), jadi bisa berbeda 1–2 pasien dari notebook.")
 
     kiri, kanan = st.columns([1, 1.35], gap="medium")
     with kiri:
         with kartu():
-            judul_kartu("Confusion matrix", f"Kenyataan dibanding tebakan model, batas {angka_id(batas_coba, 2)}. Klik kotak.", "stetoskop")
+            judul_kartu("Confusion matrix", f"Kenyataan dibanding tebakan model, batas {angka_id(batas_tampil, 3 if di_awal else 2)}. Klik kotak.", "stetoskop")
             sel = [("Tidak stroke", "ditebak tidak stroke", coba["tn"], AVALANCHE, BLACK_PINE, "Benar: orang sehat dinyatakan aman."),
                    ("Tidak stroke", "ditebak stroke", coba["fp"], SUN_BEAM, BLACK_PINE, "Salah curiga: orang sehat diminta periksa lebih lanjut. Merepotkan, tapi tidak berbahaya."),
                    ("Stroke", "ditebak tidak stroke", coba["fn"], MELTING_ICE, BLACK_PINE, "Terlewat: pasien stroke tidak dikenali. Ini kesalahan yang paling ingin dihindari."),
                    ("Stroke", "ditebak stroke", coba["tp"], DEEP_OCEAN, "#FFFFFF", "Benar: pasien stroke berhasil dikenali.")]
             kotak = "".join(
                 f'<div class="bisa-klik" data-info="<b>{a}, {b} ({v}):</b> {arti}" data-tip="{a}, {b}" '
-                f'style="background:{w};color:{t};border-radius:18px;padding:16px;animation:naik .6s ease {i * .12:.2f}s both">'
-                f'<div style="font-size:12px;opacity:.8">{a}, {b}</div>'
-                f'<div class="mn" style="font-weight:800;font-size:30px;margin-top:4px" data-hitung="{v}">0</div></div>'
+                f'style="background:{w};color:{t};border-radius:16px;padding:12px 12px;min-width:0;animation:naik .6s ease {i * .12:.2f}s both">'
+                f'<div style="font-size:11.5px;line-height:1.3;opacity:.85">{a},<br>{b}</div>'
+                f'<div class="mn" style="font-weight:800;font-size:26px;margin-top:4px" data-hitung="{v}">0</div></div>'
                 for i, (a, b, v, w, t, arti) in enumerate(sel))
-            tampilkan(bingkai(f'<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">{kotak}</div>',
-                              "Klik kotak untuk membaca artinya"), 330)
+            tampilkan(bingkai(f'<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">{kotak}</div>',
+                              "Klik kotak untuk membaca artinya"), 400)
     with kanan:
         with kartu():
             mdl = paket["model"].named_steps["model"] if hasattr(paket["model"], "named_steps") else None
@@ -1214,48 +1411,53 @@ elif menu == "Performa Model":
 # 11. Halaman: Cek Risiko Stroke (dengan saran sesuai keluhan dan kondisi)
 # ---------------------------------------------------------------------
 elif menu == "Cek Risiko Stroke":
-    kepala_halaman("Cek Risiko Stroke", "Isi data kesehatan dan keluhan, lalu dapatkan skor risiko dan saran",
-                   f"Batas keputusan {angka_id(batas * 100)}%", ("stetoskop", "jantung"))
+    kepala_halaman("Cek Risiko Stroke", "Isi data kesehatan dan keluhan Anda untuk melihat perkiraan risiko beserta sarannya",
+                   f"Batas keputusan {angka_id(batas, 3)}", ("stetoskop", "jantung"))
 
     # Keluhan: (tingkat, ilustrasi, saran). Tingkat "darurat" memunculkan peringatan merah.
     KELUHAN = {
-        "Wajah tiba-tiba mencong / senyum tidak simetris": ("darurat", "otak", "Tanda khas stroke (F = Face)."),
-        "Lengan atau kaki tiba-tiba lemah / mati rasa di satu sisi": ("darurat", "otak", "Tanda khas stroke (A = Arm)."),
-        "Bicara tiba-tiba pelo atau sulit dipahami": ("darurat", "otak", "Tanda khas stroke (S = Speech)."),
-        "Penglihatan tiba-tiba kabur atau ganda": ("darurat", "otak", "Bisa tanda stroke (E = Eyes)."),
-        "Pusing berputar / hilang keseimbangan mendadak": ("darurat", "otak", "Bisa tanda stroke (B = Balance)."),
-        "Sakit kepala sangat hebat yang muncul tiba-tiba": ("darurat", "otak", "Bisa tanda perdarahan di otak."),
-        "Nyeri dada atau dada terasa berat / tertekan": ("darurat", "jantung", "Bisa tanda serangan jantung."),
-        "Sesak napas berat yang muncul tiba-tiba": ("darurat", "jantung", "Bisa tanda masalah jantung atau paru yang serius."),
-        "Jantung berdebar atau detak terasa tidak teratur": (
+        "Wajah tiba-tiba tampak tidak simetris (mencong)": ("darurat", "otak", "Salah satu tanda khas stroke (F – Face)."),
+        "Lengan atau tungkai tiba-tiba lemah atau mati rasa pada satu sisi": ("darurat", "otak", "Salah satu tanda khas stroke (A – Arm)."),
+        "Bicara tiba-tiba pelo atau sulit dipahami": ("darurat", "otak", "Salah satu tanda khas stroke (S – Speech)."),
+        "Penglihatan tiba-tiba kabur atau berbayang": ("darurat", "otak", "Dapat menjadi tanda stroke (E – Eyes)."),
+        "Pusing berputar atau kehilangan keseimbangan secara mendadak": ("darurat", "otak", "Dapat menjadi tanda stroke (B – Balance)."),
+        "Sakit kepala sangat hebat yang muncul tiba-tiba": ("darurat", "otak", "Dapat menandakan perdarahan di otak."),
+        "Nyeri dada atau dada terasa berat seperti ditekan": ("darurat", "jantung", "Dapat menjadi tanda serangan jantung."),
+        "Sesak napas berat yang muncul tiba-tiba": ("darurat", "jantung", "Dapat menandakan gangguan jantung atau paru yang serius."),
+        "Jantung berdebar atau detak jantung terasa tidak teratur": (
             "segera", "jantung",
-            "Periksakan ke dokter dalam beberapa hari dan minta pemeriksaan rekam jantung (EKG). "
-            "Detak tidak teratur seperti fibrilasi atrium bisa memicu bekuan darah yang menyebabkan stroke."),
-        "Sakit kepala atau tengkuk terasa berat yang sering": (
+            "Sebaiknya periksakan diri ke dokter dalam beberapa hari ke depan untuk menjalani pemeriksaan rekam jantung (EKG). "
+            "Irama jantung yang tidak teratur, seperti fibrilasi atrium, dapat memicu terbentuknya bekuan darah yang berisiko menyebabkan stroke."),
+        "Sakit kepala atau tengkuk terasa berat dan sering kambuh": (
             "segera", "tensi",
-            "Ukur tekanan darah. Tekanan darah tinggi sering tanpa gejala, jadi keluhan ini jadi alasan baik untuk dicek."),
-        "Sering haus, sering buang air kecil, atau luka lama sembuh": (
+            "Lakukan pengukuran tekanan darah. Hipertensi sering kali tidak menimbulkan gejala, sehingga keluhan ini menjadi alasan "
+            "yang tepat untuk memeriksakan diri."),
+        "Sering haus, sering buang air kecil, atau luka sulit sembuh": (
             "segera", "tetes",
-            "Ini tanda umum gula darah tinggi. Periksakan gula darah puasa atau HbA1c ke puskesmas atau dokter."),
+            "Keluhan ini merupakan tanda umum kadar gula darah tinggi. Lakukan pemeriksaan gula darah puasa atau HbA1c "
+            "di puskesmas atau klinik terdekat."),
         "Kesemutan atau kebas yang sering muncul": (
             "segera", "tetes",
-            "Bisa berkaitan dengan gula darah atau saraf. Ceritakan ke dokter, terutama jika sering atau makin berat. "
-            "Jika muncul tiba-tiba di satu sisi tubuh, anggap darurat."),
+            "Keluhan ini dapat berkaitan dengan kadar gula darah atau gangguan saraf. Konsultasikan dengan dokter, terutama bila "
+            "keluhan makin sering atau memberat. Bila muncul tiba-tiba pada satu sisi tubuh, segera cari pertolongan medis."),
         "Mudah lelah atau jarang bergerak": (
             "gaya", "aktivitas",
-            "Mulai pelan-pelan: jalan kaki 10 menit setelah makan, lalu tingkatkan sampai total 150 menit aktivitas sedang per minggu."),
+            "Mulailah secara bertahap, misalnya berjalan kaki 10 menit setelah makan, lalu tingkatkan hingga total 150 menit "
+            "aktivitas fisik intensitas sedang per minggu."),
         "Mendengkur keras atau sering terbangun saat tidur": (
             "gaya", "tidur",
-            "Mendengkur keras dengan napas terhenti bisa tanda sleep apnea, yang berkaitan dengan tekanan darah tinggi. Ceritakan ke dokter."),
-        "Sering stres atau cemas": (
+            "Mendengkur keras yang disertai henti napas sesaat dapat menjadi tanda sleep apnea, kondisi yang berkaitan dengan "
+            "tekanan darah tinggi. Sampaikan keluhan ini kepada dokter."),
+        "Sering merasa stres atau cemas": (
             "gaya", "otak",
-            "Coba tarik napas dalam 5 menit, cukup tidur, dan cerita ke orang terdekat. Stres jangka panjang bisa menaikkan tekanan darah."),
+            "Luangkan waktu untuk relaksasi, seperti latihan napas dalam selama 5 menit, tidur yang cukup, dan berbagi cerita "
+            "dengan orang terdekat. Stres berkepanjangan dapat meningkatkan tekanan darah."),
     }
 
     kiri, kanan = st.columns([1.15, 1], gap="medium")
     with kiri:
         with kartu():
-            judul_kartu("Data kesehatan", "Data hanya diproses di aplikasi ini dan tidak disimpan", "stetoskop")
+            judul_kartu("Data kesehatan", "Data Anda hanya diproses di aplikasi ini dan tidak disimpan", "stetoskop")
             umur_maks = int(paket.get("umur_maks", 82))
             with st.form("form_risiko"):
                 a, b = st.columns(2)
@@ -1269,13 +1471,13 @@ elif menu == "Cek Risiko Stroke":
                 married = a.radio("Pernah menikah?", ["Tidak", "Ya"], horizontal=True)
                 work = b.selectbox("Jenis pekerjaan", list(ISI["work_type"].values()))
                 st.markdown(f'<div class="kepala-kartu" style="margin-top:8px">{ilustrasi("aktivitas", 30)}'
-                            f'<p class="judul-kartu" style="font-size:16px">Kebiasaan & keluhan</p></div>', unsafe_allow_html=True)
-                aktivitas = st.select_slider("Seberapa sering berolahraga / aktif bergerak?",
+                            f'<p class="judul-kartu" style="font-size:16px">Kebiasaan dan keluhan</p></div>', unsafe_allow_html=True)
+                aktivitas = st.select_slider("Seberapa sering Anda berolahraga atau aktif bergerak?",
                                              ["Hampir tidak pernah", "1–2 kali seminggu", "3 kali atau lebih seminggu"],
                                              value="1–2 kali seminggu")
-                keluhan = st.multiselect("Keluhan atau kondisi yang sedang dirasakan (boleh lebih dari satu)", list(KELUHAN),
-                                         placeholder="Pilih keluhan, atau kosongkan jika tidak ada")
-                kirim = st.form_submit_button("Cek risiko & dapatkan saran", width="stretch")
+                keluhan = st.multiselect("Keluhan yang sedang Anda rasakan (boleh pilih lebih dari satu)", list(KELUHAN),
+                                         placeholder="Pilih keluhan, atau kosongkan bila tidak ada")
+                kirim = st.form_submit_button("Cek risiko dan lihat saran", width="stretch")
             if kirim:
                 balik = lambda kolom, teks: {v: k for k, v in ISI[kolom].items()}[teks]
                 masukan = pd.DataFrame([{
@@ -1319,20 +1521,20 @@ elif menu == "Cek Risiko Stroke":
                       {ilustrasi("otak", 70)}{ilustrasi("jantung", 70)}{ilustrasi("tensi", 70)}</div>
                     {meteran(0, batas, "–", "isi data lalu tekan tombol", MELTING_ICE)}
                     <div style="margin-top:16px;background:{AVALANCHE};border-radius:16px;padding:14px 16px;font-size:13.5px;color:{DEEP_OCEAN}">
-                      Skor di atas batas berarti model mencurigai risiko stroke. Pilih juga keluhanmu agar saran yang muncul sesuai kondisimu.
+                      Skor di atas batas menunjukkan model mendeteksi adanya risiko stroke. Pilih juga keluhan yang Anda rasakan agar saran yang diberikan lebih sesuai.
                     </div>""", 420)
             else:
                 skor = hasil["skor"]
                 tinggi_risiko = skor >= batas
                 warna = MERAH if tinggi_risiko else HIJAU
                 status = "Perlu perhatian" if tinggi_risiko else "Risiko rendah"
-                pesan = ("Skor di atas batas. Sebaiknya periksa lebih lanjut ke tenaga kesehatan."
-                         if tinggi_risiko else "Skor di bawah batas. Tetap jaga pola hidup sehat dan cek kesehatan rutin.")
+                pesan = ("Skor berada di atas batas. Sebaiknya konsultasikan kondisi Anda dengan dokter untuk pemeriksaan lebih lanjut."
+                         if tinggi_risiko else "Skor berada di bawah batas. Tetap jaga pola hidup sehat dan lakukan pemeriksaan kesehatan secara rutin.")
                 ada_darurat = any(KELUHAN.get(k, ("",))[0] == "darurat" for k in hasil["keluhan"])
                 peringatan = (f'<div style="margin-top:12px;display:flex;gap:10px;align-items:center;background:{MERAH};color:#fff;'
                               f'border-radius:14px;padding:10px 14px;font-size:13.5px;animation:darurat 1.6s infinite">'
-                              f'{ikon("phone", "#fff", 18)}<div><b>Ada keluhan tanda darurat.</b> Jangan menunggu skor: '
-                              f'segera hubungi <b>119</b> atau ke IGD.</div></div>') if ada_darurat else ""
+                              f'{ikon("phone", "#fff", 18)}<div><b>Terdapat keluhan yang perlu penanganan segera.</b> Jangan menunggu hasil skor, '
+                              f'segera periksakan diri ke IGD atau dokter terdekat.</div></div>') if ada_darurat else ""
                 tampilkan(f"""
                     <div style="display:flex;justify-content:center;margin-bottom:-6px">{ilustrasi("jantung" if tinggi_risiko else "perisai", 56)}</div>
                     {meteran(skor, batas, angka_id(skor * 100) + "%", "skor risiko", warna)}
@@ -1354,17 +1556,23 @@ elif menu == "Cek Risiko Stroke":
                      padding:18px 22px;animation:naik .5s ease both, darurat 1.6s ease-in-out infinite">
                   {ilustrasi("sirene", 72)}
                   <div style="flex:1">
-                    <div class="mn" style="font-weight:800;font-size:20px;color:{MERAH}">Keluhan ini bisa tanda darurat. Jangan menunggu!</div>
+                    <div class="mn" style="font-weight:800;font-size:19px;color:{MERAH}">Keluhan Anda dapat menjadi tanda kondisi gawat darurat</div>
                     <ul style="margin:6px 0 6px 18px;padding:0;font-size:13.5px">{daftar_darurat}</ul>
-                    <div style="font-size:14px"><b>Segera hubungi 119</b> (layanan gawat darurat, bebas biaya) atau minta orang lain mengantar ke IGD terdekat.
-                    Jangan menyetir sendiri. Catat jam pertama keluhan muncul, karena penanganan stroke sangat bergantung pada waktu.</div>
+                    <div style="font-size:14px;line-height:1.5"><b>Segera periksakan diri ke IGD rumah sakit terdekat.</b> Mintalah bantuan orang lain untuk
+                    mengantar Anda dan hindari menyetir sendiri. Bila diperlukan, hubungi layanan gawat darurat <b>119</b> (bebas biaya).
+                    Catat waktu pertama kali gejala muncul, karena informasi ini penting bagi dokter. Lihat rumah sakit terdekat di bawah.</div>
                   </div>
                   <div style="text-align:center;flex:0 0 auto">
                     <div style="width:84px;height:84px;border-radius:50%;background:{MERAH};color:#fff;display:flex;flex-direction:column;
-                         align-items:center;justify-content:center;animation:denyut 1.2s infinite">{ikon("phone", "#fff", 24)}
-                      <span class="mn" style="font-weight:800;font-size:22px">119</span></div>
+                         align-items:center;justify-content:center;animation:denyut 1.2s infinite">{ikon("hospital", "#fff", 26)}
+                      <span class="mn" style="font-weight:800;font-size:18px">IGD</span></div>
                   </div>
                 </div>""", 180 + 22 * len(darurat))
+
+        if darurat:
+            with kartu():
+                judul_kartu("Rumah sakit terdekat", "Temukan IGD terdekat dari lokasi Anda", "rs")
+                tampilkan(pencari_rs(360), 520)
 
         # ----- 2) saran sesuai kondisi dan keluhan -----
         saran = []   # (ilustrasi, judul, isi, tingkat)
@@ -1373,45 +1581,45 @@ elif menu == "Cek Risiko Stroke":
             if tingkat != "darurat":
                 saran.append((gb, k, isi, tingkat))
         if hasil["hiper"] == "Ya":
-            saran.append(("tensi", "Hipertensi", "Ukur tekanan darah rutin dan catat hasilnya. Minum obat sesuai resep dokter, "
-                          "jangan berhenti sendiri. Batasi garam sekitar 1 sendok teh (5 gram) per hari.", "segera"))
+            saran.append(("tensi", "Hipertensi", "Ukur tekanan darah secara rutin dan catat hasilnya. Konsumsi obat sesuai anjuran dokter dan jangan "
+                          "menghentikannya tanpa berkonsultasi. Batasi asupan garam maksimal 1 sendok teh (5 gram) per hari.", "segera"))
         if hasil["jantung"] == "Ya":
-            saran.append(("stetoskop", "Penyakit jantung", "Kontrol rutin ke dokter jantung. Tanyakan apakah perlu pemeriksaan "
-                          "irama jantung (EKG) atau obat pencegah bekuan darah.", "segera"))
+            saran.append(("stetoskop", "Penyakit jantung", "Lakukan kontrol rutin ke dokter spesialis jantung. Tanyakan apakah Anda memerlukan "
+                          "pemeriksaan irama jantung (EKG) atau obat pencegah penggumpalan darah.", "segera"))
         if hasil["gula"] >= 200:
-            saran.append(("tetes", f"Gula darah {angka_id(hasil['gula'])} mg/dL (tinggi)", "Periksakan ke dokter untuk tes gula darah puasa "
-                          "atau HbA1c. Gula darah tinggi yang tidak terkontrol merusak pembuluh darah.", "segera"))
+            saran.append(("tetes", f"Gula darah {angka_id(hasil['gula'])} mg/dL (tinggi)", "Kadar gula darah Anda tergolong tinggi. Konsultasikan ke dokter untuk "
+                          "pemeriksaan gula darah puasa atau HbA1c, karena gula darah yang tidak terkontrol dapat merusak pembuluh darah.", "segera"))
         elif hasil["gula"] >= 140:
-            saran.append(("tetes", f"Gula darah {angka_id(hasil['gula'])} mg/dL (agak tinggi)", "Ulangi pemeriksaan gula darah. Kurangi minuman "
-                          "manis dan nasi berlebih, ganti dengan sayur dan protein.", "gaya"))
+            saran.append(("tetes", f"Gula darah {angka_id(hasil['gula'])} mg/dL (agak tinggi)", "Lakukan pemeriksaan ulang kadar gula darah. Kurangi minuman "
+                          "manis dan asupan karbohidrat berlebih, lalu perbanyak sayur dan sumber protein.", "gaya"))
         if hasil["bmi"] >= 30:
-            saran.append(("timbangan", f"BMI {angka_id(hasil['bmi'], 1)} (obesitas)", "Turunkan berat badan bertahap: 5–10% saja sudah "
-                          "membantu tekanan darah dan gula darah. Konsultasikan pola makan ke tenaga kesehatan.", "segera"))
+            saran.append(("timbangan", f"BMI {angka_id(hasil['bmi'], 1)} (obesitas)", "Turunkan berat badan secara bertahap. Penurunan 5–10% saja sudah "
+                          "membantu mengendalikan tekanan darah dan gula darah. Konsultasikan pola makan yang tepat dengan dokter atau ahli gizi.", "segera"))
         elif hasil["bmi"] >= 25:
-            saran.append(("timbangan", f"BMI {angka_id(hasil['bmi'], 1)} (berat badan berlebih)", "Atur porsi makan dan tambah aktivitas "
-                          "fisik agar BMI mendekati 18,5–24,9.", "gaya"))
+            saran.append(("timbangan", f"BMI {angka_id(hasil['bmi'], 1)} (berat badan berlebih)", "Atur porsi makan dan tingkatkan aktivitas "
+                          "fisik agar BMI mendekati rentang normal (18,5–24,9).", "gaya"))
         elif hasil["bmi"] < 18.5:
-            saran.append(("apel", f"BMI {angka_id(hasil['bmi'], 1)} (berat badan kurang)", "Makan teratur dengan gizi seimbang. "
-                          "Jika berat badan turun tanpa sebab, periksakan ke dokter.", "gaya"))
+            saran.append(("apel", f"BMI {angka_id(hasil['bmi'], 1)} (berat badan kurang)", "Konsumsi makanan bergizi seimbang secara teratur. "
+                          "Bila berat badan turun tanpa sebab yang jelas, sebaiknya periksakan diri ke dokter.", "gaya"))
         if hasil["rokok"] == "Masih merokok":
-            saran.append(("rokok", "Masih merokok", "Berhenti merokok adalah langkah terbesar untuk menurunkan risiko stroke. "
-                          "Konseling gratis: Quit Line Kemenkes 0-800-177-6565.", "segera"))
+            saran.append(("rokok", "Masih merokok", "Berhenti merokok merupakan langkah paling efektif untuk menurunkan risiko stroke. "
+                          "Anda dapat memanfaatkan layanan konseling gratis Quit Line Kemenkes di 0-800-177-6565.", "segera"))
         elif hasil["rokok"] == "Pernah merokok":
-            saran.append(("rokok", "Sudah berhenti merokok", "Hebat! Pertahankan dan jauhi asap rokok orang lain.", "baik"))
+            saran.append(("rokok", "Sudah berhenti merokok", "Keputusan yang tepat. Pertahankan dan hindari paparan asap rokok dari orang lain.", "baik"))
         if hasil["aktivitas"] == "Hampir tidak pernah":
-            saran.append(("aktivitas", "Jarang bergerak", "Targetkan 150 menit aktivitas sedang per minggu, misalnya jalan cepat "
-                          "30 menit, 5 hari seminggu.", "gaya"))
+            saran.append(("aktivitas", "Kurang aktif bergerak", "Targetkan aktivitas fisik intensitas sedang minimal 150 menit per minggu, "
+                          "misalnya jalan cepat 30 menit selama 5 hari.", "gaya"))
         elif hasil["aktivitas"] == "1–2 kali seminggu":
-            saran.append(("aktivitas", "Aktivitas fisik", "Sudah bagus. Tambah sedikit lagi hingga total 150 menit per minggu.", "gaya"))
+            saran.append(("aktivitas", "Aktivitas fisik", "Kebiasaan yang sudah baik. Tingkatkan secara bertahap hingga mencapai total 150 menit per minggu.", "gaya"))
         else:
-            saran.append(("aktivitas", "Aktif bergerak", "Pertahankan kebiasaan baik ini!", "baik"))
+            saran.append(("aktivitas", "Aktif bergerak", "Pertahankan kebiasaan baik ini untuk menjaga kesehatan jantung dan pembuluh darah.", "baik"))
         if hasil["umur"] >= 55:
-            saran.append(("stetoskop", f"Umur {hasil['umur']} tahun", "Risiko stroke naik seiring umur. Cek tekanan darah, gula darah, "
-                          "dan kolesterol minimal setahun sekali.", "gaya"))
+            saran.append(("stetoskop", f"Usia {hasil['umur']} tahun", "Risiko stroke meningkat seiring bertambahnya usia. Lakukan pemeriksaan tekanan darah, "
+                          "gula darah, dan kolesterol secara rutin, minimal setahun sekali.", "gaya"))
         # saran umum yang selalu muncul
-        saran += [("apel", "Makan sehat", "Perbanyak sayur, buah, dan ikan. Kurangi makanan asin, berlemak, dan gorengan.", "baik"),
-                  ("air", "Cukup minum air", "Minum air putih yang cukup dan batasi minuman manis.", "baik"),
-                  ("tidur", "Tidur cukup", "Usahakan tidur 7–9 jam setiap malam.", "baik")]
+        saran += [("apel", "Pola makan sehat", "Perbanyak konsumsi sayur, buah, dan ikan. Batasi makanan tinggi garam, lemak jenuh, dan gorengan.", "baik"),
+                  ("air", "Kebutuhan cairan", "Cukupi kebutuhan cairan harian dengan air putih dan batasi minuman tinggi gula.", "baik"),
+                  ("tidur", "Tidur yang cukup", "Usahakan tidur malam selama 7–9 jam untuk membantu menjaga kesehatan tubuh.", "baik")]
 
         gaya_tingkat = {"segera": (SUN_BEAM, KUNING, "Perlu diperiksa"), "gaya": (AVALANCHE, WINDSTORM, "Ubah kebiasaan"),
                         "baik": ("#E6F4EC", HIJAU, "Pertahankan")}
@@ -1428,14 +1636,14 @@ elif menu == "Cek Risiko Stroke":
               </div>
             </div>"""
         with kartu():
-            judul_kartu("Saran sesuai kondisi dan keluhanmu", f"{len(saran)} saran, diurutkan dari keluhan, kondisi, lalu kebiasaan sehat", "stetoskop")
+            judul_kartu("Saran sesuai kondisi dan keluhan Anda", f"{len(saran)} saran, diurutkan dari keluhan, kondisi, lalu kebiasaan sehat", "stetoskop")
             baris_saran = (len(saran) + 1) // 2
             tampilkan(f'<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">{kartu_saran}</div>', 40 + 140 * baris_saran)
 
         # ----- 3) simulasi perubahan gaya hidup -----
         if hasil["skenario"]:
             with kartu():
-                judul_kartu("Simulasi: bagaimana jika...?", "Skor model jika faktor yang bisa diubah diperbaiki. Klik batang.", "grafik")
+                judul_kartu("Simulasi: bagaimana jika...?", "Perkiraan skor bila faktor yang dapat diubah diperbaiki. Klik batang untuk detailnya.", "grafik")
                 data_sim = [("Kondisi sekarang", hasil["skor"])] + list(hasil["skenario"].items())
                 baris = [{"label": nm, "nilai": s * 100, "warna": MERAH if i == 0 else (HIJAU if s < hasil["skor"] else MELTING_ICE),
                           "teks": angka_id(s * 100) + "%", "tip": f"{nm}: skor {angka_id(s * 100)}%",
@@ -1448,7 +1656,30 @@ elif menu == "Cek Risiko Stroke":
                            "pasti turun sebesar itu. Karena itu, gabungan beberapa perubahan tidak selalu memberi skor paling rendah.")
 
 # ---------------------------------------------------------------------
-# 12. Halaman: Tentang Proyek
+# 12. Halaman: Rumah Sakit Terdekat
+# ---------------------------------------------------------------------
+elif menu == "Rumah Sakit Terdekat":
+    kepala_halaman("Rumah Sakit Terdekat", "Temukan rumah sakit dan IGD di sekitar lokasi Anda", "OpenStreetMap + Google Maps",
+                   ("rs", "stetoskop"))
+    with kartu():
+        judul_kartu("Cari rumah sakit", "Gunakan lokasi Anda saat ini atau ketik nama kota/kecamatan tempat Anda berada", "rs")
+        tampilkan(pencari_rs(430), 590)
+    kiri, kanan = st.columns([1.6, 1], gap="medium")
+    with kiri:
+        with kartu():
+            judul_kartu("Kapan harus segera ke IGD?", "Kenali tanda stroke dengan metode BE-FAST", "sirene")
+            tampilkan(fakta_befast(140), 160)
+    with kanan:
+        with kartu():
+            judul_kartu("Persiapan sebelum berangkat", gambar="stetoskop")
+            st.markdown(
+                "- Catat **waktu pertama kali gejala muncul**.\n"
+                "- Bawa **kartu identitas, kartu BPJS/asuransi**, dan daftar obat yang sedang dikonsumsi.\n"
+                "- Mintalah bantuan orang lain untuk mengantar dan **hindari menyetir sendiri**.\n"
+                "- Dalam kondisi gawat darurat, Anda juga dapat menghubungi layanan **119** (bebas biaya).")
+
+# ---------------------------------------------------------------------
+# 13. Halaman: Tentang Proyek
 # ---------------------------------------------------------------------
 else:
     kepala_halaman("Tentang Proyek", "Latar belakang, tujuan, dan alur analisis", "Final Project DMV", ("grafik", "otak"))
@@ -1502,4 +1733,4 @@ else:
     with kartu():
         judul_kartu("Sumber data dan tim", gambar="orang")
         st.write("Data: Stroke Prediction Dataset (fedesoriano, Kaggle), 5.110 pasien dan 12 kolom. "
-                 "Disusun oleh Kelompok X: Lorem Ipsum, Dolor Sit, Amet Consectetur.")
+                 "Disusun oleh Kelompok 4: Lorem Ipsum, Dolor Sit, Amet Consectetur.")
