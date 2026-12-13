@@ -1070,9 +1070,10 @@ data = baca_data()
 paket = baca_model(data)
 hasil_cv = baca_hasil_cv()
 resmi = baca_hasil_resmi()
-# Jika model dari notebook (paket_model.pkl) bisa dibuka, semua angka dihitung langsung dari model itu.
-# Jika tidak (model dilatih ulang di server), batas dan angka evaluasi memakai hasil resmi notebook.
-pakai_resmi = bool(paket.get("cadangan")) and resmi is not None and "Batas" in resmi
+# Angka resmi selalu diambil dari file hasil notebook (hasil_uji.csv & hasil_confusion.csv) bila ada,
+# supaya batas dan angka evaluasi di aplikasi sama dengan notebook, apa pun model yang terbaca
+# (paket_model.pkl versi lama atau model yang dilatih ulang otomatis di server).
+pakai_resmi = resmi is not None and "Batas" in resmi
 batas = resmi["Batas"] if pakai_resmi else paket["threshold"]
 nilai = evaluasi(paket, data, batas)
 if pakai_resmi:
@@ -1307,6 +1308,9 @@ elif menu == "Performa Model":
         ("grafik", "PR-AUC", nilai["PR-AUC"], 2, "", f"menebak asal {angka_id(nilai['acak'], 2)}", "Ukuran utama untuk data tidak seimbang"),
         ("stetoskop", "Precision", nilai["Precision"], 2, "", "yang dicurigai benar stroke", "Dari yang dicurigai, berapa bagian yang benar stroke"),
     ]), 190)
+    sumber_model = "paket_model.pkl dari notebook" if not paket.get("cadangan") else "model dilatih ulang otomatis di server"
+    st.caption(f"Sumber angka evaluasi: {'hasil_uji.csv dan hasil_confusion.csv (notebook)' if pakai_resmi else 'model di aplikasi'} · "
+               f"Model untuk Cek Risiko: {sumber_model} · Batas yang dipakai: {angka_id(batas, 3)}")
 
     kiri, kanan = st.columns([1.35, 1], gap="medium")
     with kiri:
