@@ -3,6 +3,26 @@
 Aplikasi Streamlit untuk Final Project Data Mining dan Visualisasi: prediksi risiko stroke
 dengan Regresi Logistik dan Random Forest (Stroke Prediction Dataset, Kaggle).
 
+## ✨ Animasi & interaksi
+
+| Bagian | Yang bisa dilakukan |
+|---|---|
+| Semua halaman | Banner dengan sel darah mengalir, garis EKG, ilustrasi otak & jantung berdetak, angka bpm yang berubah |
+| Kartu angka (KPI) | Angka berjalan dari 0, ilustrasi kesehatan bergerak, tooltip saat kursor diarahkan |
+| Grafik batang | Tumbuh saat dibuka, **tooltip** saat kursor diarahkan, **klik** untuk keterangan (batang lain meredup), tombol **putar ulang** |
+| Grafik umur (Beranda) | Tombol **Persentase / Jumlah kasus**: batang bergerak ke tinggi baru |
+| Donat (Beranda) | Arahkan kursor ke potongan: angka di tengah berganti |
+| Kartu BE-FAST (Beranda) | Arahkan kursor atau klik untuk membalik kartu tanda stroke |
+| Performa Model | **Geser batas keputusan** dan lihat jumlah pasien yang ditemukan, terlewat, dan confusion matrix ikut berubah |
+| Cek Risiko Stroke | Input **keluhan** dan **aktivitas fisik** → peringatan darurat (119) bila ada tanda bahaya, **kartu saran** sesuai kondisi & keluhan, dan **simulasi "bagaimana jika"** (berhenti merokok, BMI turun, gula darah turun) |
+| Tentang Proyek | Alur analisis dan kebiasaan sehat dengan ilustrasi bergerak |
+
+Semua grafik dan ilustrasi dibuat sendiri dengan HTML + CSS + sedikit JavaScript
+(tanpa library grafik tambahan). Animasi otomatis mati jika perangkat pengguna memakai mode "kurangi gerakan".
+
+Nomor yang dipakai di saran: **119** (layanan gawat darurat medik Kemenkes, bebas biaya) dan
+**0-800-177-6565** (Quit Line berhenti merokok Kemenkes, bebas biaya).
+
 ## Isi repository
 
 | File | Fungsi |
@@ -27,3 +47,18 @@ streamlit run app.py
 1. Upload semua file di atas ke repository GitHub (termasuk folder `.streamlit`).
 2. Buka share.streamlit.io, login dengan akun GitHub, lalu klik **Create app**.
 3. Pilih repository ini, isi **Main file path** dengan `app.py`, lalu klik **Deploy**.
+
+Kalau repository lama sudah online, cukup ganti `app.py` (dan `README.md`) lewat
+**Add file → Upload files → Commit changes**. Aplikasi akan diperbarui otomatis dalam 1–2 menit.
+
+## Cara mengedit
+
+| Ingin mengubah | Lokasi di `app.py` |
+|---|---|
+| Warna | bagian **1** (`DEEP_OCEAN`, `MERAH`, dll.) |
+| Animasi (kecepatan, gerakan) | `KEYFRAMES` di bagian **2** |
+| Ilustrasi kesehatan | `SVG_ILUSTRASI` di bagian **3** (pakai: `ilustrasi("jantung", 56)`) |
+| Daftar keluhan dan sarannya | `KELUHAN` di halaman Cek Risiko Stroke (bagian **11**) |
+| Saran berdasarkan kondisi | daftar `saran.append(...)` di bagian **11** |
+
+> Skor dan saran di aplikasi ini berasal dari model statistik dan informasi kesehatan umum, bukan pengganti diagnosis dokter.
