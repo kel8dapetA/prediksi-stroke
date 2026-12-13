@@ -1736,5 +1736,15 @@ else:
 
     with kartu():
         judul_kartu("Sumber data dan tim", gambar="orang")
-        st.write("Data: Stroke Prediction Dataset (fedesoriano, Kaggle), 5.110 pasien dan 12 kolom. "
-                 "Disusun oleh Kelompok 4: Lorem Ipsum, Dolor Sit, Amet Consectetur.")
+        st.write("Data: Stroke Prediction Dataset (fedesoriano, Kaggle), 5.110 pasien dan 12 kolom.")
+        anggota = [("Fricilia Chariza", "5003241024"), ("Alifia Hamida Yasmin", "5003241042"),
+                   ("Harles Azmi Dayinta Eka", "5003241058")]
+        st.markdown(
+            '<div style="font-size:14px;color:#5B6B78;margin:4px 0 8px 0">Disusun oleh <b>Kelompok 4</b>:</div>'
+            '<div style="display:flex;gap:10px;flex-wrap:wrap">' + "".join(
+                f'<div style="display:flex;align-items:center;gap:10px;background:{AVALANCHE};border-radius:16px;padding:10px 14px;'
+                f'flex:1;min-width:220px;animation:muncul .6s ease {i * .12:.2f}s both">{ilustrasi("orang", 36)}'
+                f'<div style="line-height:1.3"><div style="font-family:Manrope,sans-serif;font-weight:700;font-size:14.5px;color:{BLACK_PINE}">{nama}</div>'
+                f'<div style="font-size:12.5px;color:{ABU}">NRP {nrp}</div></div></div>'
+                for i, (nama, nrp) in enumerate(anggota)) + "</div>",
+            unsafe_allow_html=True)
